@@ -16,7 +16,7 @@
         "@types/chrome-remote-interface": "0.34.1",
         "@types/mime-types": "3.0.1",
         "@types/node": "26.6.11",
-        "devtools-protocol": "0.0.1758431",
+        "devtools-protocol": "0.0.1763548",
         "typescript": "7.0.2",
       },
     },
@@ -214,7 +214,7 @@
 
     "deep-extend": ["deep-extend@0.6.0", "", {}, "sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA=="],
 
-    "devtools-protocol": ["devtools-protocol@0.0.1758431", "", {}, "sha512-0qU/o4o1/+Ik6mVSxdSjnfWrrCMkS5nX09grblPgHtm4FJV5WiiW+dWmCbTmdd/EHdjL4K7n5E2ztRLbvpCFJw=="],
+    "devtools-protocol": ["devtools-protocol@0.0.1763548", "", {}, "sha512-DWCxQV1eh8E2alqN2AKaonooe98CKGePz77VP9IoSi37+xUX5ewMhBAiU7Rj0Ljz+cFHpQb9FwR9qae/L1rsEA=="],
 
     "dir-glob": ["dir-glob@3.0.1", "", { "dependencies": { "path-type": "^4.0.0" } }, "sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA=="],
 
