@@ -1,6 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
-min_version = "2026.10.19"
+min_version = "2026.11.15"
 
 [tools]
 bun = "1.4.5"
@@ -21,7 +21,7 @@ rumdl = "v0.3.11"
 yamlfmt = "0.21.0"
 # required for pypi backend
 uv = "0.13.13"
-yamllint = "1.38.0"
+yamllint = { version = "1.38.0", python = "3.14" }
 typos = "1.53.0"
 
 [settings]
