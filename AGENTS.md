@@ -64,8 +64,8 @@ Common commands:
 - `mise run compile`
 
 The repository uses `hk`, `oxlint`, `oxfmt`, `tombi`, `rumdl`, YAML tooling,
-`typos`, and GitHub Actions linters through `mise`. Keep config changes
-compatible with `hk fix` and `hk check`.
+`typos`, `shellcheck`, `shfmt`, and GitHub Actions linters through `mise`. Keep
+config changes compatible with `hk fix` and `hk check`.
 
 ## Configuration Defaults
 

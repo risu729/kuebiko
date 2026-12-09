@@ -8,9 +8,9 @@
 set -euo pipefail
 
 build_version="${usage_version:-0.0.0-development}"
-if [[ ! "${build_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
-  printf 'Invalid build version: %s\n' "${build_version}" >&2
-  exit 1
+if [[ ! ${build_version} =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+	printf 'Invalid build version: %s\n' "${build_version}" >&2
+	exit 1
 fi
 build_version_define="\"${build_version}\""
 
@@ -19,42 +19,42 @@ build_version_define="\"${build_version}\""
 no_orphans_argv="--no-orphans"
 
 compile_linux() {
-  bun build --compile --target=bun-linux-x64 \
-    --compile-exec-argv="${no_orphans_argv}" \
-    --define "KUEBIKO_BUILD_VERSION=${build_version_define}" \
-    --outfile=dist/kuebiko-linux-x64 \
-    src/index.ts
+	bun build --compile --target=bun-linux-x64 \
+		--compile-exec-argv="${no_orphans_argv}" \
+		--define "KUEBIKO_BUILD_VERSION=${build_version_define}" \
+		--outfile=dist/kuebiko-linux-x64 \
+		src/index.ts
 }
 
 compile_macos() {
-  bun build --compile --target=bun-darwin-arm64 \
-    --compile-exec-argv="${no_orphans_argv}" \
-    --define "KUEBIKO_BUILD_VERSION=${build_version_define}" \
-    --outfile=dist/kuebiko-macos-arm64 \
-    src/index.ts
+	bun build --compile --target=bun-darwin-arm64 \
+		--compile-exec-argv="${no_orphans_argv}" \
+		--define "KUEBIKO_BUILD_VERSION=${build_version_define}" \
+		--outfile=dist/kuebiko-macos-arm64 \
+		src/index.ts
 }
 
 compile_windows() {
-  bun build --compile --target=bun-windows-x64 \
-    --compile-exec-argv="${no_orphans_argv}" \
-    --define "KUEBIKO_BUILD_VERSION=${build_version_define}" \
-    --outfile=dist/kuebiko-windows-x64.exe \
-    src/index.ts
+	bun build --compile --target=bun-windows-x64 \
+		--compile-exec-argv="${no_orphans_argv}" \
+		--define "KUEBIKO_BUILD_VERSION=${build_version_define}" \
+		--outfile=dist/kuebiko-windows-x64.exe \
+		src/index.ts
 }
 
 case "${usage_target:-all}" in
-  all)
-    compile_linux
-    compile_macos
-    compile_windows
-    ;;
-  linux-x64)
-    compile_linux
-    ;;
-  macos-arm64)
-    compile_macos
-    ;;
-  windows-x64)
-    compile_windows
-    ;;
+all)
+	compile_linux
+	compile_macos
+	compile_windows
+	;;
+linux-x64)
+	compile_linux
+	;;
+macos-arm64)
+	compile_macos
+	;;
+windows-x64)
+	compile_windows
+	;;
 esac
