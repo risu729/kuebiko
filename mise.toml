@@ -4,7 +4,7 @@ min_version = "2026.11.15"
 
 [tools]
 bun = "1.4.5"
-node = "26.14.0"
+node = "26.15.0"
 "npm:typescript" = "7.0.2"
 "npm:semantic-release" = "25.0.9"
 hk = "2.16.0"
