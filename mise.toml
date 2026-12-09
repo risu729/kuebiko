@@ -23,6 +23,7 @@ yamlfmt = "0.21.0"
 uv = "0.13.13"
 yamllint = { version = "1.38.0", python = "3.14" }
 typos = "1.53.0"
+pkl = "0.33.1"
 
 [settings]
 experimental = true
