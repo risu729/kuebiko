@@ -14,4 +14,7 @@ steps =
     "yaml"
     "typos"
     "hygiene"
+    "mise"
+    "hk-validate"
+    "pkl-format"
   })

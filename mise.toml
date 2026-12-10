@@ -20,6 +20,7 @@ tombi = "1.11.4"
 rumdl = "v0.4.1"
 "aqua:owenlamont/ryl" = "0.30.0"
 typos = "1.53.0"
+pkl = "0.33.1"
 
 [settings]
 experimental = true
