@@ -712,6 +712,77 @@ checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569174"
 
+[[tools.shfmt]]
+version = "3.15.0"
+backend = "aqua:mvdan/sh"
+specifiers = ["3.15.0"]
+
+[tools.shfmt."platforms.linux-arm64"]
+checksum = "sha256:80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_arm64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761931"
+
+[tools.shfmt."platforms.linux-arm64-musl"]
+checksum = "sha256:80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_arm64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761931"
+
+[tools.shfmt."platforms.linux-x64"]
+checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
+
+[tools.shfmt."platforms.linux-x64-baseline"]
+checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
+
+[tools.shfmt."platforms.linux-x64-musl"]
+checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
+
+[tools.shfmt."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
+
+[tools.shfmt."platforms.macos-arm64"]
+checksum = "sha256:f47c095e05b61181986ae2043ff5025b6b7232ac194a75f519ab3f8e364653a9"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_arm64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762072"
+
+[tools.shfmt."platforms.macos-x64"]
+checksum = "sha256:443074cbeda9421d3733e33f2600f918f92a0e3386dfd012379a7c933f06e89d"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762089"
+
+[tools.shfmt."platforms.macos-x64-baseline"]
+checksum = "sha256:443074cbeda9421d3733e33f2600f918f92a0e3386dfd012379a7c933f06e89d"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762089"
+
+[tools.shfmt."platforms.windows-x64"]
+checksum = "sha256:78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761857"
+
+[tools.shfmt."platforms.windows-x64-baseline"]
+checksum = "sha256:78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761857"
+
 [[tools.tombi]]
 version = "1.11.4"
 backend = "aqua:tombi-toml/tombi"
