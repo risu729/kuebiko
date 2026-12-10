@@ -8,6 +8,7 @@ steps =
     "oxfmt"
     "tsc"
     "github-actions"
+    "shell"
     "tombi"
     "rumdl"
     "yaml"
