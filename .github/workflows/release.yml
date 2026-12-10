@@ -1,9 +1,9 @@
 name: Release
-on:
+"on":
   push:
     branches:
       - main
-  workflow_dispatch:
+  workflow_dispatch: {}
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
@@ -47,7 +47,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Detect release assets
         id: release-assets
-        run: |
+        run: |-
           if compgen -G "dist/release/*" > /dev/null; then
             echo "created=true" >> "${GITHUB_OUTPUT}"
           fi

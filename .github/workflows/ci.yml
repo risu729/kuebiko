@@ -1,12 +1,14 @@
 name: CI
-on:
+"on":
   pull_request:
     branches:
       - main
-  workflow_call:
-  workflow_dispatch:
+  workflow_call: {}
+  workflow_dispatch: {}
 concurrency:
-  group: ci-${{ case(github.event_name == 'pull_request', github.event.pull_request.number, github.ref) }}
+  group: >-
+    ci-${{ case(github.event_name == 'pull_request', github.event.pull_request.number, github.ref)
+    }}
   cancel-in-progress: true
 permissions: {}
 defaults:
@@ -78,8 +80,7 @@ jobs:
     permissions:
       contents: read
     env:
-      # Compiling needs only the JS toolchain. Lint tools such as pypi:yamllint fail to
-      # install on macos-26, whose system Python 3.15 has no PyYAML wheel yet.
+      # Compiling needs only the JS toolchain, so the lint tools are not installed.
       MISE_ENABLE_TOOLS: bun,node
     strategy:
       fail-fast: false
@@ -113,7 +114,7 @@ jobs:
           COMPILE_TARGET: ${{ matrix.target }}
       - name: Smoke test binary
         if: ${{ runner.os != 'Windows' }}
-        run: |
+        run: |-
           test -f "${BINARY_PATH}"
           "${BINARY_PATH}" --help
           test "$("${BINARY_PATH}" --version)" = "0.0.0-development"
@@ -128,7 +129,7 @@ jobs:
       - name: Smoke test binary
         if: ${{ runner.os == 'Windows' }}
         shell: pwsh
-        run: |
+        run: |-
           if (-not (Test-Path -PathType Leaf $env:BINARY_PATH)) {
             throw "Expected binary does not exist: $env:BINARY_PATH"
           }
@@ -146,7 +147,9 @@ jobs:
       - test
       - e2e
       - build
-    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    if: >-
+      ${{ !cancelled() && (contains(needs.*.result, 'failure')
+      || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions: {}
