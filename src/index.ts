@@ -56,18 +56,20 @@ const awaitShutdown = async (closed: Promise<void>): Promise<void> => {
 // Leaving aborts the writes still in flight, and the summary is never printed.
 // The last line of an NDJSON file can therefore be a partial one.
 // Writes are serialized per writer, so that is at most one trailing line per file.
-const forceQuitOnSignal = (): (() => void) => {
-	const onSignal = (): void => {
-		process.stderr.write("shutdown interrupted; exiting now\n");
-		process.exit(130);
-	};
+const forceQuit = (): void => {
+	process.stderr.write("shutdown interrupted; exiting now\n");
+	// Leaving at once is the point; see forceQuitOnSignal.
+	// oxlint-disable-next-line unicorn/no-process-exit
+	process.exit(130);
+};
 
-	process.on("SIGINT", onSignal);
-	process.on("SIGTERM", onSignal);
+const forceQuitOnSignal = (): (() => void) => {
+	process.on("SIGINT", forceQuit);
+	process.on("SIGTERM", forceQuit);
 
 	return () => {
-		process.removeListener("SIGINT", onSignal);
-		process.removeListener("SIGTERM", onSignal);
+		process.removeListener("SIGINT", forceQuit);
+		process.removeListener("SIGTERM", forceQuit);
 	};
 };
 

@@ -37,7 +37,7 @@ const MAX_SNAPSHOT_ORIGINS = 20;
 const MAX_DATABASES_PER_ORIGIN = 20;
 const MAX_OBJECT_STORES_PER_DATABASE = 20;
 const MAX_ENTRIES_PER_OBJECT_STORE = 500;
-const MAX_SNAPSHOT_ENTRIES = 5_000;
+const MAX_SNAPSHOT_ENTRIES = 5000;
 const SNAPSHOT_TIMEOUT_MS = 15_000;
 
 // Web storage belongs to a browsing context, so only page-like targets are asked.
@@ -178,7 +178,7 @@ const readObjectStorePage = async (
 
 	// A store CDP answered for without entries reads as empty, not as a failed call.
 	return {
-		entries: (data.objectStoreDataEntries ?? []).map(snapshotEntry),
+		entries: (data.objectStoreDataEntries ?? []).map((entry) => snapshotEntry(entry)),
 		hasMore: data.hasMore ?? false,
 	};
 };

@@ -18,15 +18,15 @@ describe("buildBrowserArgs", () => {
 				browserArgs: [],
 				browserCommand: "chrome.exe",
 				cdpPort: 9222,
-				netLogPath: "C:\\captures\\run\\netlog.json",
-				profileDirectory: "C:\\profile",
+				netLogPath: String.raw`C:\captures\run\netlog.json`,
+				profileDirectory: String.raw`C:\profile`,
 				verbose: false,
 			}),
 		).toEqual([
-			"--user-data-dir=C:\\profile",
+			String.raw`--user-data-dir=C:\profile`,
 			"--remote-debugging-address=127.0.0.1",
 			"--remote-debugging-port=9222",
-			"--log-net-log=C:\\captures\\run\\netlog.json",
+			String.raw`--log-net-log=C:\captures\run\netlog.json`,
 			"--net-log-capture-mode=Everything",
 		]);
 	});
@@ -85,7 +85,7 @@ const spawnHelper = (source: string): ReturnType<typeof Bun.spawn> =>
 
 const waitForReady = async (child: ReturnType<typeof Bun.spawn>): Promise<void> => {
 	if (!(child.stdout instanceof ReadableStream)) {
-		throw new Error("The helper process was spawned without a stdout pipe.");
+		throw new TypeError("The helper process was spawned without a stdout pipe.");
 	}
 	const reader = child.stdout.getReader();
 	await reader.read();
@@ -118,7 +118,7 @@ describe("waitForExit", () => {
 		const runner = spawnHelper(script);
 		await runner.exited;
 
-		expect(Date.now() - started).toBeLessThan(5_000);
+		expect(Date.now() - started).toBeLessThan(5000);
 	});
 });
 
@@ -146,7 +146,7 @@ describe("terminateBrowser", () => {
 	it("returns as soon as SIGTERM is enough", async () => {
 		const browser = spawnHelper("setInterval(() => {}, 1_000);");
 
-		await terminateBrowser(browser, 5_000);
+		await terminateBrowser(browser, 5000);
 		await browser.exited;
 
 		expect(browser.signalCode).toBe("SIGTERM");
@@ -156,7 +156,7 @@ describe("terminateBrowser", () => {
 const browserStderr = (browser: ReturnType<typeof Bun.spawn>): ReadableStream => {
 	const { stderr } = browser;
 	if (!(stderr instanceof ReadableStream)) {
-		throw new Error("The helper process was spawned without a stderr pipe.");
+		throw new TypeError("The helper process was spawned without a stderr pipe.");
 	}
 
 	return stderr;
@@ -167,7 +167,7 @@ describe("discardBrowserStderr", () => {
 	// The unread bytes used to pile up in this process for the whole capture.
 	it("consumes the stderr pipe until the browser exits", async () => {
 		const browser = spawnHelper(
-			"for (let index = 0; index < 2_000; index += 1) { process.stderr.write('noise'.repeat(100) + '\\n'); }",
+			String.raw`for (let index = 0; index < 2_000; index += 1) { process.stderr.write('noise'.repeat(100) + '\n'); }`,
 		);
 		const stderr = browserStderr(browser);
 
@@ -246,7 +246,7 @@ describe("assertCdpEndpointFree", () => {
 	it("rejects instead of hanging when a listener never answers", async () => {
 		const server = Bun.serve({
 			fetch: async () => {
-				await Bun.sleep(1_000);
+				await Bun.sleep(1000);
 				return new Response("too late");
 			},
 			hostname: "127.0.0.1",

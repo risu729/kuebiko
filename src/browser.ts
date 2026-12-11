@@ -23,11 +23,11 @@ type StartedBrowser = {
 	close: (requestClose?: () => Promise<void>) => Promise<void>;
 };
 
-const BROWSER_STOP_TIMEOUT_MS = 5_000;
+const BROWSER_STOP_TIMEOUT_MS = 5000;
 const CDP_READY_TIMEOUT_MS = 15_000;
 const CDP_READY_POLL_MS = 100;
 // Bound every probe so a stalled peer cannot hang startup past its deadline.
-const CDP_PROBE_TIMEOUT_MS = 2_000;
+const CDP_PROBE_TIMEOUT_MS = 2000;
 
 const createCdpEndpoint = (port: number): string => `http://127.0.0.1:${port}`;
 

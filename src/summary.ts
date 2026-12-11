@@ -49,7 +49,7 @@ const totalCount = (counts: EventCounts): number =>
 
 const renderHostLine = ([host, events]: [string, EventCounts]): string => {
 	const byEvent = [...events.entries()]
-		.sort(([leftEvent, leftCount], [rightEvent, rightCount]) =>
+		.toSorted(([leftEvent, leftCount], [rightEvent, rightCount]) =>
 			leftCount === rightCount ? leftEvent.localeCompare(rightEvent) : rightCount - leftCount,
 		)
 		.map(([event, count]) => `${event}=${count}`)
@@ -59,7 +59,7 @@ const renderHostLine = ([host, events]: [string, EventCounts]): string => {
 };
 
 const sortHosts = (entries: [string, EventCounts][]): [string, EventCounts][] =>
-	entries.sort(([leftHost, leftEvents], [rightHost, rightEvents]) => {
+	entries.toSorted(([leftHost, leftEvents], [rightHost, rightEvents]) => {
 		const leftTotal = totalCount(leftEvents);
 		const rightTotal = totalCount(rightEvents);
 
@@ -68,7 +68,7 @@ const sortHosts = (entries: [string, EventCounts][]): [string, EventCounts][] =>
 
 const renderHostLines = (errorsByHost: Map<string, EventCounts>): string[] => {
 	const hosts = sortHosts([...errorsByHost.entries()]);
-	const lines = hosts.slice(0, MAX_ERROR_HOSTS).map(renderHostLine);
+	const lines = hosts.slice(0, MAX_ERROR_HOSTS).map((host) => renderHostLine(host));
 	const remaining = hosts.slice(MAX_ERROR_HOSTS);
 	if (remaining.length === 0) {
 		return lines;
@@ -78,20 +78,20 @@ const renderHostLines = (errorsByHost: Map<string, EventCounts>): string[] => {
 	return [...lines, `summary_errors (${remaining.length} more hosts, ${remainingErrors} errors)`];
 };
 
+const webStorageItems = (origin: StorageSnapshot["origins"][number]): number =>
+	Object.keys(origin.localStorage ?? {}).length + Object.keys(origin.sessionStorage ?? {}).length;
+
 // Totals of a written snapshot, for the summary line and the plugin event alike.
 // Both need the same numbers, and neither may carry the snapshot contents.
 const countStorageSnapshot = (snapshot: StorageSnapshot): StorageSnapshotCounts => {
 	const stores = snapshot.origins.flatMap((origin) =>
 		origin.databases.flatMap((database) => database.objectStores),
 	);
-	const items = (origin: StorageSnapshot["origins"][number]): number =>
-		Object.keys(origin.localStorage ?? {}).length + Object.keys(origin.sessionStorage ?? {}).length;
-
 	return {
 		cookies: snapshot.cookies.length,
 		databases: snapshot.origins.reduce((total, origin) => total + origin.databases.length, 0),
 		entries: stores.reduce((total, store) => total + store.entries.length, 0),
-		items: snapshot.origins.reduce((total, origin) => total + items(origin), 0),
+		items: snapshot.origins.reduce((total, origin) => total + webStorageItems(origin), 0),
 		origins: snapshot.origins.length,
 	};
 };

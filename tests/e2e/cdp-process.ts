@@ -2,9 +2,9 @@ import { requestBrowserClose } from "./cdp-page";
 
 type BrowserProcess = ReturnType<typeof Bun.spawn>;
 
-const BROWSER_CLOSE_REQUEST_TIMEOUT_MS = 1_000;
-const BROWSER_STOP_TIMEOUT_MS = 3_000;
-const PROCESS_STOP_TIMEOUT_MS = 2_000;
+const BROWSER_CLOSE_REQUEST_TIMEOUT_MS = 1000;
+const BROWSER_STOP_TIMEOUT_MS = 3000;
+const PROCESS_STOP_TIMEOUT_MS = 2000;
 
 const waitForProcessExit = async (
 	process: ReturnType<typeof Bun.spawn>,

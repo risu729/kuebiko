@@ -238,6 +238,20 @@ const createRunInfo = (
 	version: TOOL_VERSION,
 });
 
+const saveBytes = async (
+	directory: string,
+	timestamp: string,
+	bytes: Uint8Array,
+	counter: number,
+	contentType?: string,
+): Promise<{ filename: string; sha256: string }> => {
+	const digest = sha256(bytes);
+	const filename = createBodyFilename(timestamp, digest, counter, contentType);
+	await Bun.write(join(directory, filename), bytes);
+
+	return { filename, sha256: digest };
+};
+
 const createStorage = async (
 	runDirectory: string,
 	cdpEndpoint: string,
@@ -271,20 +285,6 @@ const createStorage = async (
 	const summary = createCaptureSummary();
 	let bodyCounter = 0;
 	let requestCounter = 0;
-
-	const saveBytes = async (
-		directory: string,
-		timestamp: string,
-		bytes: Uint8Array,
-		counter: number,
-		contentType?: string,
-	): Promise<{ filename: string; sha256: string }> => {
-		const digest = sha256(bytes);
-		const filename = createBodyFilename(timestamp, digest, counter, contentType);
-		await Bun.write(join(directory, filename), bytes);
-
-		return { filename, sha256: digest };
-	};
 
 	const recordRequestBody = async (
 		state: RequestState,
