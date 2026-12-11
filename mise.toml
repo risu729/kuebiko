@@ -26,9 +26,6 @@ pkl = "0.33.1"
 experimental = true
 lockfile = true
 
-[settings.npm]
-package_manager = "bun"
-
 [deps.bun]
 auto = true
 run = "bun install --frozen-lockfile"
