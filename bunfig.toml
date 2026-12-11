@@ -5,3 +5,9 @@
 # what --compile-exec-argv gives the compiled binaries. Without it, killing the
 # logger instead of shutting it down leaves the whole Chrome tree running.
 noOrphans = true
+
+[install]
+# Resolve only versions published at least a day ago, matching the shared Renovate
+# preset's minimumReleaseAge. Its own @risu729 packages update immediately there.
+minimumReleaseAge = "1d"
+minimumReleaseAgeExcludes = ["@risu729/tsconfigs"]
