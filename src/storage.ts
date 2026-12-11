@@ -163,10 +163,7 @@ const createNdjsonWriter = (path: string): NdjsonWriter => {
 			const line = `${JSON.stringify(record)}\n`;
 			const result = pending.then(async () => await writeLine(line));
 			// The chain keeps the file's line order; the swallowed copy keeps it usable.
-			pending = result.then(
-				() => undefined,
-				() => undefined,
-			);
+			pending = result.then(() => undefined).catch(() => undefined);
 			await result;
 		},
 		close: async () => {

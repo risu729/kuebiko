@@ -381,70 +381,81 @@ backend = "npm:typescript"
 specifiers = ["7.0.2"]
 
 [[tools.oxfmt]]
-version = "0.75.0"
-aube = { path = ".mise/locks/oxfmt/0.75.0", digest = "sha256:1d4f470a5dbba272218132db6ff9ba1911075d29dcd3253a0e02b4a5037a8a23" }
+version = "0.82.0"
+aube = { path = ".mise/locks/oxfmt/0.82.0", digest = "sha256:e6bc909c647bae25cc737d11c27fdde46a28f36a1d1cfa1739a65a851677efcf" }
 backend = "npm:oxfmt"
-specifiers = ["0.75.0"]
+specifiers = ["0.82.0"]
 
 [[tools.oxlint]]
-version = "1.72.0"
+version = "1.97.0"
 backend = "aqua:oxc-project/oxc/oxlint"
-specifiers = ["1.72.0"]
+specifiers = ["1.97.0"]
 
 [tools.oxlint."platforms.linux-arm64"]
-checksum = "sha256:56efb930a0b5f1d36e95a5b863e1e59ae6555011beeb2ad62ae1a724061f4f25"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574816"
+checksum = "sha256:53c4403774bf89b65b9cfd28de9a8566ebd62a3ed0fba13bcc62696adc50a6fc"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076837"
 
 [tools.oxlint."platforms.linux-arm64-musl"]
-checksum = "sha256:b51f9280d28b58a2914b7e70fd66d3fd9b2ff0ffc3cca3191fa5e40fc9331fd9"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574817"
+checksum = "sha256:c505aa4985cd45075ffce30e4f1c5bb92d494d765ae8f4bda9fac018404cac10"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076836"
 
 [tools.oxlint."platforms.linux-x64"]
-checksum = "sha256:4a3636fbe51a8fe9eb13d5ccf44338c7417c2309e5f4f6251012b9ff7fa5560e"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574849"
+checksum = "sha256:4bec99880b5826776df4e1bf46f51c80258bd4807281e4bd6a0dba4212dbcef2"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077002"
 
 [tools.oxlint."platforms.linux-x64-baseline"]
-checksum = "sha256:4a3636fbe51a8fe9eb13d5ccf44338c7417c2309e5f4f6251012b9ff7fa5560e"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574849"
+checksum = "sha256:4bec99880b5826776df4e1bf46f51c80258bd4807281e4bd6a0dba4212dbcef2"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077002"
 
 [tools.oxlint."platforms.linux-x64-musl"]
-checksum = "sha256:2660add1b65f9fc83c93e24e1041cb5064a2b6df18d4cb309db0d5a5bbc0016c"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574851"
+checksum = "sha256:79c689d7a3c702cbf24c83c8e8d4a9e6e1f5354250e2dcbb50aa8a778a6ad704"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077006"
 
 [tools.oxlint."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:2660add1b65f9fc83c93e24e1041cb5064a2b6df18d4cb309db0d5a5bbc0016c"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574851"
+checksum = "sha256:79c689d7a3c702cbf24c83c8e8d4a9e6e1f5354250e2dcbb50aa8a778a6ad704"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077006"
 
 [tools.oxlint."platforms.macos-arm64"]
-checksum = "sha256:1910f9f8a291c775b84a0522042640cdd96c2d620dd888260db937fdea4a1d94"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574813"
+checksum = "sha256:4db3dcb0bf7e0b615a693187382798768b30978192ab94660efba1eec1e19035"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076839"
 
 [tools.oxlint."platforms.macos-x64"]
-checksum = "sha256:939007e36894f87ec2d020a04b2c2140a32ea087592993ad06f0c413ba78ade7"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574844"
+checksum = "sha256:ab521295666909850486bb288c61016cf783151c101de8f38ec3c9ed9f2b45db"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076968"
 
 [tools.oxlint."platforms.macos-x64-baseline"]
-checksum = "sha256:939007e36894f87ec2d020a04b2c2140a32ea087592993ad06f0c413ba78ade7"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574844"
+checksum = "sha256:ab521295666909850486bb288c61016cf783151c101de8f38ec3c9ed9f2b45db"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076968"
 
 [tools.oxlint."platforms.windows-x64"]
-checksum = "sha256:60f63dd170effe0cda14ff08d81c86294d81da3d07d7c1fdca6698ae306abb70"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574845"
+checksum = "sha256:0097705e1e54856565b37f09a36af6b67166f07db9dbcc607a3a440768961268"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076994"
 
 [tools.oxlint."platforms.windows-x64-baseline"]
-checksum = "sha256:60f63dd170effe0cda14ff08d81c86294d81da3d07d7c1fdca6698ae306abb70"
-url = "https://github.com/oxc-project/oxc/releases/download/apps_v1.72.0/oxlint-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/461574845"
+checksum = "sha256:0097705e1e54856565b37f09a36af6b67166f07db9dbcc607a3a440768961268"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076994"
 
 [[tools.pinact]]
 version = "5.0.2"
