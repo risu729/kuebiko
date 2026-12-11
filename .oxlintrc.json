@@ -32,6 +32,8 @@
 		"eslint/no-undef": "allow",
 		"eslint/no-undefined": "allow",
 		"eslint/no-useless-return": "allow",
+		// One declaration per statement, as the code is written; the rule defaults to "always".
+		"eslint/one-var": ["error", "never"],
 		"eslint/sort-keys": "allow",
 		// Let oxfmt handle import sorting
 		"eslint/sort-imports": "allow",
@@ -39,7 +41,9 @@
 		"import/no-named-export": "allow",
 		"import/no-nodejs-modules": "allow",
 		"import/unambiguous": "allow",
-		"node/no-process-env": "allow"
+		"node/no-process-env": "allow",
+		// Bun-only ES modules are never loaded with require(esm).
+		"node/no-top-level-await": "allow"
 	},
 	"overrides": [
 		{
