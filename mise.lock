@@ -384,10 +384,10 @@ backend = "npm:typescript"
 specifiers = ["7.0.2"]
 
 [[tools.oxfmt]]
-version = "0.75.0"
-aube = { path = ".mise/locks/oxfmt/0.75.0", digest = "sha256:1d4f470a5dbba272218132db6ff9ba1911075d29dcd3253a0e02b4a5037a8a23" }
+version = "0.82.0"
+aube = { path = ".mise/locks/oxfmt/0.82.0", digest = "sha256:e6bc909c647bae25cc737d11c27fdde46a28f36a1d1cfa1739a65a851677efcf" }
 backend = "npm:oxfmt"
-specifiers = ["0.75.0"]
+specifiers = ["0.82.0"]
 
 [tools.oxfmt.provenance]
 repository = "github.com/oxc-project/oxc"
