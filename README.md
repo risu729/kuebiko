@@ -971,7 +971,9 @@ Aube installer and committed native dependency locks under `.mise/locks`. The
 application and its project dependencies use Bun and `bun.lock`.
 When updating these tools, run `mise lock` and review both `mise.lock` and its
 referenced manifest/lockfile pairs together. Automated updates must include the
-referenced sidecars as well.
+referenced sidecars as well. `mise.lock` also pins the source repository that an
+npm tool's provenance names, so a release built from another repository fails to
+install; a version bump keeps the pin.
 
 ```sh
 mise install --locked
