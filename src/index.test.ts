@@ -39,7 +39,7 @@ describe("parseArgs", () => {
 			"--cdp",
 			"http://127.0.0.1:9333",
 			"--out",
-			"C:\\captures\\run",
+			String.raw`C:\captures\run`,
 			"--verbose",
 			"--config",
 			"logger.config.ts",
@@ -58,7 +58,7 @@ describe("parseArgs", () => {
 		expect(options.cdpPort).toBe(9333);
 		expect(options.config).toBe("logger.config.ts");
 		expect(options.noPlugins).toBe(true);
-		expect(options.out).toBe("C:\\captures\\run");
+		expect(options.out).toBe(String.raw`C:\captures\run`);
 		expect(options.verbose).toBe(true);
 		expect(options.include?.test("https://example.test/api")).toBe(true);
 		expect(options.exclude?.test("https://example.test/tracking")).toBe(true);
@@ -71,7 +71,7 @@ describe("parseArgs", () => {
 			"--browser-command",
 			"chrome.exe",
 			"--browser-profile",
-			"C:\\profile",
+			String.raw`C:\profile`,
 			"--browser-arg=--no-sandbox",
 			"--browser-arg=--disable-dev-shm-usage",
 			"--no-netlog",
@@ -80,7 +80,7 @@ describe("parseArgs", () => {
 		expect(options.launchBrowser).toBe(true);
 		expect(options.browserArgs).toEqual(["--no-sandbox", "--disable-dev-shm-usage"]);
 		expect(options.browserCommand).toBe("chrome.exe");
-		expect(options.browserProfile).toBe("C:\\profile");
+		expect(options.browserProfile).toBe(String.raw`C:\profile`);
 		expect(options.netlog).toBe(false);
 	});
 
@@ -185,7 +185,7 @@ describe("parseArgs", () => {
 		expect(() => parseArgs(["--cdp-port", "0x10"])).toThrow(
 			"--cdp-port must be an integer greater than or equal to 1.",
 		);
-		expect(parseArgs(["--max-body-bytes", "1000"]).maxBodyBytes).toBe(1_000);
+		expect(parseArgs(["--max-body-bytes", "1000"]).maxBodyBytes).toBe(1000);
 	});
 
 	it("rejects launch mode without an explicit browser", () => {
@@ -232,7 +232,7 @@ describe("getRunAnnotations", () => {
 	it("records the flags that decide how complete the capture is", () => {
 		const options = parseArgs([
 			"--include",
-			"^https://api\\.",
+			String.raw`^https://api\.`,
 			"--exclude",
 			"tracking",
 			"--max-body-bytes",
@@ -245,8 +245,8 @@ describe("getRunAnnotations", () => {
 		expect(getRunAnnotations(options)).toMatchObject({
 			exclude: "tracking",
 			// RegExp.source escapes the separators, and it still recompiles as written.
-			include: "^https:\\/\\/api\\.",
-			maxBodyBytes: 2_048,
+			include: String.raw`^https:\/\/api\.`,
+			maxBodyBytes: 2048,
 			netlog: true,
 		});
 	});
@@ -339,7 +339,7 @@ describe("stopRun", () => {
 });
 
 // Long enough that a slow machine never trips it, short enough to land before the test timeout.
-const EXIT_TIMEOUT_MS = 3_000;
+const EXIT_TIMEOUT_MS = 3000;
 
 describe("forceQuitOnSignal", () => {
 	// Teardown takes as long as the browser makes it take, so a second signal leaves at once.
@@ -359,7 +359,7 @@ describe("forceQuitOnSignal", () => {
 			stdout: "pipe",
 		});
 		if (!(child.stdout instanceof ReadableStream) || !(child.stderr instanceof ReadableStream)) {
-			throw new Error("The helper process was spawned without pipes.");
+			throw new TypeError("The helper process was spawned without pipes.");
 		}
 		// A handler that stopped exiting would hang this wait forever.
 		// So would a platform that never delivers the signal at all.

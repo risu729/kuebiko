@@ -477,7 +477,8 @@ describe("createStorage", () => {
 		stderr.mockRestore();
 
 		// The refused record never reached the file the summary had already reported on.
-		const lines = (await Bun.file(join(dir, "errors.ndjson")).text()).trim().split("\n");
+		const text = await Bun.file(join(dir, "errors.ndjson")).text();
+		const lines = text.trim().split("\n");
 		expect(lines).toHaveLength(1);
 		expect(lines[0]).toContain("first");
 		// Nothing failed while the writers were open, so the run reports no failure at all.
@@ -542,7 +543,7 @@ describe("createStorage", () => {
 			"http://127.0.0.1:9222",
 			{
 				exclude: "tracking",
-				include: "^https://api\\.",
+				include: String.raw`^https://api\.`,
 				maxBodyBytes: 2048,
 				netlog: true,
 			},
@@ -553,7 +554,7 @@ describe("createStorage", () => {
 		const runInfo = (await Bun.file(join(dir, "run.json")).json()) as RunInfo;
 
 		expect(runInfo.exclude).toBe("tracking");
-		expect(runInfo.include).toBe("^https://api\\.");
+		expect(runInfo.include).toBe(String.raw`^https://api\.`);
 		expect(runInfo.maxBodyBytes).toBe(2048);
 		expect(runInfo.netlog).toBe(true);
 	});

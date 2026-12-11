@@ -262,7 +262,7 @@ const findDownloads = async (captureDirectory: string): Promise<CapturedDownload
 		const downloads = await readNdjson<CapturedDownload>(
 			join(captureDirectory, "downloads.ndjson"),
 		);
-		return downloads.length >= 1 ? downloads : undefined;
+		return downloads.length > 0 ? downloads : undefined;
 	});
 
 const startContext = async (path = requireBrowserPath()): Promise<TestContext> => {

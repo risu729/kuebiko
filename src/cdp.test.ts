@@ -218,7 +218,7 @@ const waitForAsyncEvent = async (): Promise<void> => {
 // On a loaded machine it loses that race.
 // Polling ends as soon as the records are there instead.
 // It only gives up at a deadline far enough out to mean the work never happened.
-const waitForRecords = async (ready: () => boolean, timeout = 5_000): Promise<void> => {
+const waitForRecords = async (ready: () => boolean, timeout = 5000): Promise<void> => {
 	const deadline = Date.now() + timeout;
 	while (!ready() && Date.now() < deadline) {
 		await Bun.sleep(1);
@@ -2356,7 +2356,7 @@ describe("CdpResponseLogger", () => {
 	it("waits past the first drain budget for any handler still recording", async () => {
 		const { client, logger, storage } = await setupLogger({
 			drainTimeoutMs: 1,
-			extendedDrainTimeoutMs: 1_000,
+			extendedDrainTimeoutMs: 1000,
 		});
 		const slowWrite = Promise.withResolvers<void>();
 		const recordCompletedResponse = storage.recordCompletedResponse as Mock<

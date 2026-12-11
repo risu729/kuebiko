@@ -1,6 +1,6 @@
 {
 	"$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
-	"plugins": ["import", "jsdoc", "node", "promise"],
+	"plugins": ["import", "jsdoc", "node", "oxc", "promise", "typescript", "unicorn"],
 	"categories": {
 		"correctness": "error",
 		"nursery": "error",
@@ -43,7 +43,28 @@
 		"import/unambiguous": "allow",
 		"node/no-process-env": "allow",
 		// Bun-only ES modules are never loaded with require(esm).
-		"node/no-top-level-await": "allow"
+		"node/no-top-level-await": "allow",
+		// These ban ES2017+ syntax that Bun runs natively.
+		"oxc/no-async-await": "allow",
+		"oxc/no-optional-chaining": "allow",
+		"oxc/no-rest-spread-properties": "allow",
+		// Object shapes are declared as type aliases throughout; the rule defaults to "interface".
+		"typescript/consistent-type-definitions": ["error", "type"],
+		// Methods of object literals take their types from the contextual type.
+		"typescript/explicit-function-return-type": "allow",
+		// Private members use ES private fields (#field) instead of accessibility keywords.
+		"typescript/explicit-member-accessibility": "allow",
+		// It reports void type arguments such as Promise.withResolvers<void>().
+		"typescript/no-invalid-void-type": "allow",
+		// node:path is imported by name, as with every other node: module.
+		"unicorn/import-style": "allow",
+		// null is part of the APIs used here, such as JSON.stringify(value, null, "\t") and URL.parse().
+		"unicorn/no-null": "allow",
+		// `() => undefined` and `= undefined` keep eslint/no-empty-function and
+		// eslint/init-declarations satisfied, which this rule's fixes would break.
+		"unicorn/no-useless-undefined": "allow",
+		// Modules import what they use and re-export it from the same import.
+		"unicorn/prefer-export-from": "allow"
 	},
 	"overrides": [
 		{
@@ -54,7 +75,11 @@
 				"eslint/max-lines-per-function": "allow",
 				"eslint/max-statements": "allow",
 				"eslint/no-await-in-loop": "allow",
-				"promise/prefer-await-to-callbacks": "allow"
+				"promise/prefer-await-to-callbacks": "allow",
+				// Assertions wrap the call under test, as in expect(f(g(x))).rejects.toThrow().
+				"unicorn/max-nested-calls": "allow",
+				// The fake CDP client mirrors chrome-remote-interface, which is an EventEmitter.
+				"unicorn/prefer-event-target": "allow"
 			}
 		},
 		{
@@ -76,7 +101,8 @@
 				"promise/no-callback-in-promise": "allow",
 				"promise/param-names": "allow",
 				"promise/prefer-await-to-callbacks": "allow",
-				"promise/prefer-await-to-then": "allow"
+				"promise/prefer-await-to-then": "allow",
+				"unicorn/no-array-reduce": "allow"
 			}
 		},
 		{

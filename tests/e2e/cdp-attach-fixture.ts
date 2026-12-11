@@ -27,8 +27,8 @@ type PendingAttachResources = {
 
 const browserPath = process.env["E2E_BROWSER_PATH"];
 const activeContexts = new Set<AttachTestContext>();
-const CDP_FETCH_TIMEOUT_MS = 1_000;
-const LOGGER_STOP_TIMEOUT_MS = 7_000;
+const CDP_FETCH_TIMEOUT_MS = 1000;
+const LOGGER_STOP_TIMEOUT_MS = 7000;
 const STARTUP_TIMEOUT_MS = 15_000;
 
 const requireBrowserPath = (): string => {
@@ -81,7 +81,8 @@ const readBrowserCdpPort = async (profileDirectory: string): Promise<number | un
 		return undefined;
 	}
 
-	const port = Number((await portFile.text()).split(/\r?\n/u, 1)[0]);
+	const text = await portFile.text();
+	const port = Number(text.split(/\r?\n/u, 1)[0]);
 	return Number.isSafeInteger(port) && port > 0 && port <= 65_535 ? port : undefined;
 };
 
@@ -265,7 +266,9 @@ const closeAttachContext = async (context: AttachTestContext): Promise<void> => 
 };
 
 const cleanupAttachRuns = async (): Promise<void> => {
-	const results = await Promise.allSettled([...activeContexts].map(closeAttachContext));
+	const results = await Promise.allSettled(
+		[...activeContexts].map(async (context) => await closeAttachContext(context)),
+	);
 	await cleanupRuns();
 	const errors = results.flatMap((result) =>
 		result.status === "rejected" ? [result.reason as unknown] : [],

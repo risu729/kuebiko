@@ -209,7 +209,7 @@ const assertValidPlugin = (plugin: unknown, modulePath: string): LoggerPlugin =>
 	}
 
 	if (typeof candidate.onEvent !== "function") {
-		throw new Error(`Plugin ${candidate.id} must declare onEvent().`);
+		throw new TypeError(`Plugin ${candidate.id} must declare onEvent().`);
 	}
 
 	if (candidate.setup !== undefined && typeof candidate.setup !== "function") {

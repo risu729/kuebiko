@@ -284,7 +284,7 @@ export default defineConfig({
 		await host.close();
 
 		// One budget for the whole backlog, not the 20 times timeoutMs it used to take.
-		expect(Date.now() - started).toBeLessThan(1_000);
+		expect(Date.now() - started).toBeLessThan(1000);
 		const dropped = storage.errors.find((error) => error.event === "Plugin.shutdownTimeout");
 		expect(dropped?.pluginId).toBe("hanging-plugin");
 		// Every call to this plugin runs the full 100ms before callWithTimeout ends it.
@@ -347,7 +347,7 @@ export default defineConfig({
 		await host.close();
 
 		// The budget is 1000ms, and the old bound was that plus another full 1000ms.
-		expect(Date.now() - started).toBeLessThan(1_400);
+		expect(Date.now() - started).toBeLessThan(1400);
 		expect(storage.errors).toEqual(
 			expect.arrayContaining([
 				expect.objectContaining({ event: "Plugin.onEvent", pluginId: "late-hang-plugin" }),

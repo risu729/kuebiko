@@ -161,11 +161,11 @@ const NETWORK_BUFFER_OPTIONS = {
 	maxTotalBufferSize: 500 * 1024 * 1024,
 };
 
-const CDP_CLOSE_TIMEOUT_MS = 5_000;
-const CDP_DRAIN_TIMEOUT_MS = 1_000;
+const CDP_CLOSE_TIMEOUT_MS = 5000;
+const CDP_DRAIN_TIMEOUT_MS = 1000;
 // Restoring the download behavior is one command sent to a browser that outlives the run.
 // It gets a round-trip budget instead of the drain budget it used to share.
-const CDP_RESET_TIMEOUT_MS = 5_000;
+const CDP_RESET_TIMEOUT_MS = 5000;
 // The writers close right after the drain, so a late append from a handler is refused.
 // Its record never reaches the file the summary already counted it in.
 // Hashing a download or assembling a large streamed body takes far longer than the rest.
@@ -175,13 +175,13 @@ const CDP_EXTENDED_DRAIN_TIMEOUT_MS = 30_000;
 // A WebSocket handshake gets ExtraInfo events but never a requestWillBeSent.
 // Those entries are only cleaned up by the socket closing or the target detaching.
 // The cap keeps a long capture bounded even when neither happens.
-const MAX_PENDING_EXTRA_INFO = 1_000;
+const MAX_PENDING_EXTRA_INFO = 1000;
 
 // Download events are browser-wide, so no target detaching ever sweeps this map.
 // A download whose progress events stop is never finalized.
 // A finished one is kept so a repeated terminal event writes no second record.
 // The cap bounds the map like the one above, dropping the oldest entry it holds.
-const MAX_PENDING_DOWNLOADS = 1_000;
+const MAX_PENDING_DOWNLOADS = 1000;
 
 // Only a terminal state produces a record; progress is reported for every chunk.
 // A state added to the protocol later is passed through instead of being labelled.
@@ -190,14 +190,18 @@ const terminalDownloadState = (
 	state: DownloadProgressEvent["state"],
 ): DownloadRecord["state"] | undefined => {
 	switch (state) {
-		case "inProgress":
+		case "inProgress": {
 			return undefined;
-		case "completed":
+		}
+		case "completed": {
 			return "completed";
-		case "canceled":
+		}
+		case "canceled": {
 			return "canceled";
-		default:
+		}
+		default: {
 			return state;
+		}
 	}
 };
 
@@ -710,7 +714,7 @@ class CdpResponseLogger {
 
 	async #drainPendingEvents(): Promise<void> {
 		while (this.#pendingEvents.size > 0) {
-			await Promise.allSettled([...this.#pendingEvents]);
+			await Promise.allSettled(this.#pendingEvents);
 		}
 	}
 
@@ -1707,13 +1711,14 @@ class CdpResponseLogger {
 		if (!sessionId) {
 			return;
 		}
+		const webSocket = this.#webSockets.get(requestKey(sessionId, event.requestId));
 		await this.#recordCaptureError(
 			createErrorRecord(
 				"Network.webSocketFrameError",
 				this.#sessions.get(sessionId) ?? { sessionId },
 				event.errorMessage,
 				event.requestId,
-				this.#webSockets.get(requestKey(sessionId, event.requestId)),
+				webSocket,
 			),
 		);
 	}

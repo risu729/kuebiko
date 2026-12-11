@@ -214,7 +214,8 @@ const readNetLog = async (path: string): Promise<NetLogRecord> => {
 		throw new Error(`NetLog file does not exist: ${path}`);
 	}
 
-	const contents = (await file.text()).trim();
+	const text = await file.text();
+	const contents = text.trim();
 	if (!contents) {
 		throw new Error(`NetLog file is empty and may not have been finalized: ${path}`);
 	}
