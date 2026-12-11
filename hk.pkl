@@ -1,6 +1,6 @@
-amends "https://raw.githubusercontent.com/risu729/hk-config/v3.1.0/presets.pkl"
+amends "https://raw.githubusercontent.com/risu729/hk-config/v4.0.0/presets.pkl"
 
-import "https://raw.githubusercontent.com/risu729/hk-config/v3.1.0/helpers.pkl"
+import "https://raw.githubusercontent.com/risu729/hk-config/v4.0.0/helpers.pkl"
 
 local picked =
   helpers.pick(new Listing {
@@ -8,11 +8,15 @@ local picked =
     "oxfmt"
     "tsc"
     "github-actions"
+    "shell"
     "tombi"
     "rumdl"
     "yaml"
     "typos"
     "hygiene"
+    "mise"
+    "hk-validate"
+    "pkl-format"
   })
 
 local yaml = picked["yaml"] as Group
