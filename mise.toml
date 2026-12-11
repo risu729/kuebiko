@@ -20,7 +20,7 @@ tombi = "1.12.0"
 rumdl = "v0.4.1"
 "aqua:owenlamont/ryl" = "0.30.0"
 typos = "1.53.0"
-pkl = "0.33.1"
+pkl = { version = "0.33.1", os = ["linux", "macos/arm64", "windows"] }
 
 [settings]
 experimental = true
@@ -49,4 +49,10 @@ description = "Run hk linters and formatters."
 usage = '''
 flag "--lint" help="Run hk check instead of fix"
 '''
-run = "hk {% if usage.lint %}check{% else %}fix{% endif %} --all --no-progress --no-fail-fast"
+# In GitHub Actions, also report findings as annotations and in the job summary.
+run = """
+hk \
+  {% if usage.lint %}check{% else %}fix{% endif %} \
+  {% if env.GITHUB_ACTIONS is defined %}--github-annotations {% endif %}\
+  --all --no-progress --no-fail-fast
+"""
