@@ -392,9 +392,6 @@ specifiers = ["0.82.0"]
 [tools.oxfmt.provenance]
 repository = "github.com/oxc-project/oxc"
 
-[tools.oxfmt.provenance]
-repository = "github.com/oxc-project/oxc"
-
 [[tools.oxlint]]
 version = "1.97.0"
 backend = "aqua:oxc-project/oxc/oxlint"
