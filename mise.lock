@@ -369,10 +369,10 @@ checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
 [[tools."npm:semantic-release"]]
-version = "25.0.9"
-aube = { path = ".mise/locks/npm-semantic-release/25.0.9", digest = "sha256:a6c1817c964d26994a12bcf3a4c9f17e743591ddc928d124f8b940624e5f197e" }
+version = "26.0.2"
+aube = { path = ".mise/locks/npm-semantic-release/26.0.2", digest = "sha256:df113e47f468ec0b844f5691fe72dfa3794426181d67e7e9e4f9d3f5e1d04491" }
 backend = "npm:semantic-release"
-specifiers = ["25.0.9"]
+specifiers = ["26.0.2"]
 
 [tools."npm:semantic-release".provenance]
 repository = "github.com/semantic-release/semantic-release"
