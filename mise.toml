@@ -49,4 +49,10 @@ description = "Run hk linters and formatters."
 usage = '''
 flag "--lint" help="Run hk check instead of fix"
 '''
-run = "hk {% if usage.lint %}check{% else %}fix{% endif %} --all --no-progress --no-fail-fast"
+# In GitHub Actions, also report findings as annotations and in the job summary.
+run = """
+hk \
+  {% if usage.lint %}check{% else %}fix{% endif %} \
+  {% if env.GITHUB_ACTIONS is defined %}--github-annotations {% endif %}\
+  --all --no-progress --no-fail-fast
+"""
