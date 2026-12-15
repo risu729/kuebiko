@@ -29,7 +29,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
-          version: 2026.12.7
+          version: 2026.12.8
       - name: Run lint
         run: mise run check --lint
         env:
@@ -48,7 +48,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
-          version: 2026.12.7
+          version: 2026.12.8
       - name: Test
         run: mise run test
   e2e:
@@ -65,7 +65,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
-          version: 2026.12.7
+          version: 2026.12.8
       - name: Setup Chrome
         id: setup-chrome
         uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2.2.0
@@ -106,7 +106,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
-          version: 2026.12.7
+          version: 2026.12.8
       - name: Compile binary
         if: ${{ runner.os != 'Windows' }}
         run: mise run compile --target "${COMPILE_TARGET}"
