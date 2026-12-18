@@ -23,6 +23,6 @@
 		"@types/mime-types": "3.0.1",
 		"@types/node": "26.6.12",
 		"devtools-protocol": "0.0.1775685",
-		"typescript": "7.0.2"
+		"typescript": "7.1.2"
 	}
 }
