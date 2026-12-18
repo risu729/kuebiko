@@ -64,7 +64,8 @@ Common commands:
 - `mise run compile`
 
 The repository uses `hk`, `oxlint`, `oxfmt`, `tombi`, `rumdl`, YAML tooling,
-`typos`, `shellcheck`, `shfmt`, and GitHub Actions linters through `mise`. Keep
+`shellcheck`, `shfmt`, and GitHub Actions linters (`arbitre`, `gh-actions-lock`)
+through `mise`. Keep
 config changes compatible with `hk fix` and `hk check`.
 
 ## Configuration Defaults
