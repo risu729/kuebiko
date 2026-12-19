@@ -31,7 +31,7 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.11
+          version: 2026.12.12
           install: false
           cache: false
       # Exits 1 when a locked tool version has a known advisory, after writing the report.
