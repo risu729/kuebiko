@@ -1,6 +1,6 @@
-amends "https://raw.githubusercontent.com/risu729/hk-config/v9.0.1/presets.pkl"
+amends "https://raw.githubusercontent.com/risu729/hk-config/v9.1.0/presets.pkl"
 
-import "https://raw.githubusercontent.com/risu729/hk-config/v9.0.1/helpers.pkl"
+import "https://raw.githubusercontent.com/risu729/hk-config/v9.1.0/helpers.pkl"
 
 local picked =
   helpers.withNativeOxfmt(
@@ -13,6 +13,8 @@ local picked =
       "tombi"
       "rumdl"
       "ryl"
+      "repository"
+      "renovate-policy"
       "hygiene"
       "mise"
       "hk-validate"
