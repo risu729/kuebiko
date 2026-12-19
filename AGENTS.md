@@ -68,6 +68,11 @@ The repository uses `hk`, `oxlint`, `oxfmt`, `tombi`, `rumdl`, YAML tooling,
 through `mise`. Keep
 config changes compatible with `hk fix` and `hk check`.
 
+`mise install` installs the pinned tools. Outside CI, the postinstall hook in
+`mise.toml` also runs `hk install --mise`, which installs the git hooks. Commit
+through the pre-commit hook, which runs the hk checks on the staged files before
+CI does; do not bypass it with `git commit --no-verify` or `HK=0`.
+
 ## Configuration Defaults
 
 - Do not set a configuration option to the value its tool already uses. Leave it

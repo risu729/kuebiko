@@ -64,3 +64,10 @@ hk \
   {% if env.GITHUB_ACTIONS is defined %}--github-annotations {% endif %}\
   --all --no-progress --no-fail-fast
 """
+
+[hooks]
+postinstall = """
+{% if env.CI is undefined %}
+  hk install --mise
+{% endif %}
+"""
