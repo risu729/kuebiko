@@ -140,25 +140,26 @@ jobs:
           }
         env:
           BINARY_PATH: ${{ matrix.binary }}
-  ci-check:
-    name: CI Check
+  # A skipped guard is expected. Only a bad matrix result needs a runner.
+  build-guard:
+    name: Build
     needs:
-      - lint
-      - test
-      - e2e
       - build
     if: >-
-      ${{ !cancelled() && (contains(needs.*.result, 'failure')
-      || contains(needs.*.result, 'cancelled')) }}
+      ${{ !cancelled() && needs.build.result != 'success' }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 5
+    timeout-minutes: 2
     permissions: {}
     steps:
       - run: exit 1
   actions-timeline:
     name: Generate Actions Timeline
     needs:
-      - ci-check
+      - lint
+      - test
+      - e2e
+      - build
+      - build-guard
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
