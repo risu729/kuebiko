@@ -314,10 +314,10 @@ checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37d
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
 [[tools."npm:semantic-release"]]
-version = "25.0.9"
-aube = { path = ".mise/locks/npm-semantic-release/25.0.9", digest = "sha256:a6c1817c964d26994a12bcf3a4c9f17e743591ddc928d124f8b940624e5f197e" }
+version = "26.0.2"
+aube = { path = ".mise/locks/npm-semantic-release/26.0.2", digest = "sha256:514f6c62e023d600cb700aaa58241c7ed3eada33224c3b34ddd7237d3f070272" }
 backend = "npm:semantic-release"
-specifiers = ["25.0.9"]
+specifiers = ["26.0.2"]
 
 [tools."npm:semantic-release".provenance]
 repository = "github.com/semantic-release/semantic-release"
