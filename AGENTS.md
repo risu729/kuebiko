@@ -210,6 +210,23 @@ mise run compile
 
 If a check cannot run, explain exactly why in the PR or final response.
 
+## Issue Labels
+
+Label each issue when opening it. When you encounter an issue missing a
+type or an applicable area, infer the missing labels from the report and
+discussion and add them without asking. Preserve existing labels. Use only
+labels already available in this repository. Keep pull requests unlabeled.
+
+Choose a primary type from `type: bug`, `type: feature`, `type: refactor`,
+`type: docs`, `type: task` and `type: security`. Use `type: security` for
+security work, including alongside a more specific type such as `type: bug`
+when both apply.
+
+Choose the closest applicable area. Use `area: capture` for recording and
+storing browser data, `area: plugins` for plugin events and the local
+runtime, `area: ci` for builds and releases and `area: dependencies` for
+dependency maintenance.
+
 ## Git And PRs
 
 Keep PRs focused and draft by default. Use semantic titles and commit messages,
