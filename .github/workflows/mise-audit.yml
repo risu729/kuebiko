@@ -4,7 +4,8 @@ name: mise audit
   push:
     branches:
       - main
-  # Advisories are published after a tool version is locked, so main is checked daily too.
+  # Advisories are published after a tool version is locked, so main is checked
+  # daily too.
   schedule:
     - cron: '17 4 * * *'
 concurrency:
@@ -27,14 +28,16 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      # The audit reads the configured versions and queries OSV.dev; no tool is installed.
+      # The audit reads the configured versions and queries OSV.dev; no tool is
+      # installed.
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
           version: 2026.12.12
           install: false
           cache: false
-      # Exits 1 when a locked tool version has a known advisory, after writing the report.
+      # Exits 1 when a locked tool version has a known advisory, after writing
+      # the report.
       - name: Audit tool versions
         run: mise audit --no-global --format sarif > mise-audit.sarif
       - name: Upload the audit to code scanning

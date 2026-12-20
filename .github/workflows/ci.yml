@@ -7,7 +7,8 @@ name: CI
   workflow_dispatch: {}
 concurrency:
   group: >-
-    ci-${{ case(github.event_name == 'pull_request', github.event.pull_request.number, github.ref)
+    ci-${{ case(github.event_name == 'pull_request',
+    github.event.pull_request.number, github.ref)
     }}
   cancel-in-progress: true
 permissions: {}
@@ -80,7 +81,8 @@ jobs:
     permissions:
       contents: read
     env:
-      # Compiling needs only the JS toolchain, so the lint tools are not installed.
+      # Compiling needs only the JS toolchain, so the lint tools are not
+      # installed.
       MISE_ENABLE_TOOLS: bun,node
     strategy:
       fail-fast: false
@@ -164,7 +166,8 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
-      actions: read  # Required by actions-timeline to read this workflow run's jobs.
+      # Required by actions-timeline to read this workflow run's jobs.
+      actions: read
     steps:
       - name: actions-timeline
         uses: Kesin11/actions-timeline@v3.2.1
