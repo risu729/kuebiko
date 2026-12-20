@@ -119,7 +119,8 @@ jobs:
         run: |-
           test -f "${BINARY_PATH}"
           "${BINARY_PATH}" --help
-          test "$("${BINARY_PATH}" --version)" = "0.0.0-development"
+          version=$("${BINARY_PATH}" --version)
+          test "${version}" = "0.0.0-development"
         env:
           BINARY_PATH: ${{ matrix.binary }}
       - name: Compile binary
