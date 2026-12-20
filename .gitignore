@@ -3,3 +3,8 @@ dist/
 .e2e/
 *.log
 *.tsbuildinfo
+
+# Local mise and hk overrides
+mise.local.toml
+mise.local.lock
+hk.local.pkl
