@@ -1,5 +1,5 @@
 name: Release
-"on":
+'on':
   push:
     branches:
       - main
@@ -15,8 +15,8 @@ jobs:
   validate:
     name: CI
     permissions:
-      actions: read # actions-timeline reads workflow run metadata
-      contents: read # CI jobs check out the repository
+      actions: read  # actions-timeline reads workflow run metadata
+      contents: read  # CI jobs check out the repository
     uses: $/.github/workflows/ci.yml
   release:
     name: Release
@@ -26,9 +26,9 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: write # semantic-release creates tags and GitHub releases
-      id-token: write # actions/attest obtains a certificate for build provenance
-      attestations: write # actions/attest publishes build provenance
+      contents: write  # semantic-release creates tags and GitHub releases
+      id-token: write  # actions/attest obtains a certificate for build provenance
+      attestations: write  # actions/attest publishes build provenance
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1

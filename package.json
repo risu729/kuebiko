@@ -1,28 +1,28 @@
 {
-	"name": "kuebiko",
-	"version": "0.0.0",
-	"private": true,
-	"bin": {
-		"kuebiko": "./src/index.ts"
-	},
-	"type": "module",
-	"types": "./src/index.ts",
-	"exports": {
-		".": "./src/index.ts"
-	},
-	"dependencies": {
-		"chrome-remote-interface": "0.34.0",
-		"mime-types": "3.0.2",
-		"zod": "4.6.7"
-	},
-	"devDependencies": {
-		"@risu729/tsconfigs": "3.0.1",
-		"@semantic-release/exec": "7.1.0",
-		"@types/bun": "1.5.0",
-		"@types/chrome-remote-interface": "0.34.1",
-		"@types/mime-types": "3.0.1",
-		"@types/node": "26.6.12",
-		"devtools-protocol": "0.0.1778351",
-		"typescript": "7.1.2"
-	}
+  "name": "kuebiko",
+  "version": "0.0.0",
+  "private": true,
+  "bin": {
+    "kuebiko": "./src/index.ts"
+  },
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "chrome-remote-interface": "0.34.0",
+    "mime-types": "3.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@risu729/tsconfigs": "3.0.1",
+    "@semantic-release/exec": "7.1.0",
+    "@types/bun": "1.5.0",
+    "@types/chrome-remote-interface": "0.34.1",
+    "@types/mime-types": "3.0.1",
+    "@types/node": "26.6.12",
+    "devtools-protocol": "0.0.1778351",
+    "typescript": "7.1.2"
+  }
 }

@@ -1,125 +1,125 @@
 {
-	"$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
-	"plugins": ["import", "jsdoc", "node", "oxc", "promise", "typescript", "unicorn"],
-	"categories": {
-		"correctness": "error",
-		"nursery": "error",
-		"pedantic": "error",
-		"perf": "error",
-		"restriction": "error",
-		"style": "error",
-		"suspicious": "error"
-	},
-	"rules": {
-		"eslint/id-length": [
-			"error",
-			{
-				"checkGeneric": false,
-				"exceptions": ["_"]
-			}
-		],
-		"eslint/no-console": "allow",
-		"eslint/no-continue": "allow",
-		"eslint/no-duplicate-imports": [
-			"error",
-			{
-				"allowSeparateTypeImports": true
-			}
-		],
-		"eslint/no-inline-comments": "allow",
-		"eslint/no-magic-numbers": "allow",
-		"eslint/no-ternary": "allow",
-		"eslint/no-undef": "allow",
-		"eslint/no-undefined": "allow",
-		"eslint/no-useless-return": "allow",
-		// One declaration per statement, as the code is written; the rule defaults to "always".
-		"eslint/one-var": ["error", "never"],
-		"eslint/sort-keys": "allow",
-		// Let oxfmt handle import sorting
-		"eslint/sort-imports": "allow",
-		"import/no-default-export": "allow",
-		"import/no-named-export": "allow",
-		"import/no-nodejs-modules": "allow",
-		"import/unambiguous": "allow",
-		"node/no-process-env": "allow",
-		// Bun-only ES modules are never loaded with require(esm).
-		"node/no-top-level-await": "allow",
-		// These ban ES2017+ syntax that Bun runs natively.
-		"oxc/no-async-await": "allow",
-		"oxc/no-optional-chaining": "allow",
-		"oxc/no-rest-spread-properties": "allow",
-		// Object shapes are declared as type aliases throughout; the rule defaults to "interface".
-		"typescript/consistent-type-definitions": ["error", "type"],
-		// Methods of object literals take their types from the contextual type.
-		"typescript/explicit-function-return-type": "allow",
-		// Private members use ES private fields (#field) instead of accessibility keywords.
-		"typescript/explicit-member-accessibility": "allow",
-		// It reports void type arguments such as Promise.withResolvers<void>().
-		"typescript/no-invalid-void-type": "allow",
-		// node:path is imported by name, as with every other node: module.
-		"unicorn/import-style": "allow",
-		// null is part of the APIs used here, such as JSON.stringify(value, null, "\t") and URL.parse().
-		"unicorn/no-null": "allow",
-		// `() => undefined` and `= undefined` keep eslint/no-empty-function and
-		// eslint/init-declarations satisfied, which this rule's fixes would break.
-		"unicorn/no-useless-undefined": "allow",
-		// Modules import what they use and re-export it from the same import.
-		"unicorn/prefer-export-from": "allow"
-	},
-	"overrides": [
-		{
-			// Test code, including the e2e fixtures and assertions the tests are built from
-			"files": ["src/**/*.test.ts", "tests/**/*.ts"],
-			"rules": {
-				"eslint/max-lines": "allow",
-				"eslint/max-lines-per-function": "allow",
-				"eslint/max-statements": "allow",
-				"eslint/no-await-in-loop": "allow",
-				"promise/prefer-await-to-callbacks": "allow",
-				// Assertions wrap the call under test, as in expect(f(g(x))).rejects.toThrow().
-				"unicorn/max-nested-calls": "allow",
-				// The fake CDP client mirrors chrome-remote-interface, which is an EventEmitter.
-				"unicorn/prefer-event-target": "allow"
-			}
-		},
-		{
-			"files": ["src/cdp.ts", "src/plugins.ts", "src/storage-snapshot.ts", "src/storage.ts"],
-			"rules": {
-				"eslint/class-methods-use-this": "allow",
-				"eslint/init-declarations": "allow",
-				"eslint/max-classes-per-file": "allow",
-				"eslint/max-lines": "allow",
-				"eslint/max-lines-per-function": "allow",
-				"eslint/max-params": "allow",
-				"eslint/max-statements": "allow",
-				"eslint/new-cap": "allow",
-				"eslint/no-await-in-loop": "allow",
-				"eslint/no-use-before-define": "allow",
-				"eslint/no-void": "allow",
-				"eslint/prefer-destructuring": "allow",
-				"promise/avoid-new": "allow",
-				"promise/no-callback-in-promise": "allow",
-				"promise/param-names": "allow",
-				"promise/prefer-await-to-callbacks": "allow",
-				"promise/prefer-await-to-then": "allow",
-				"unicorn/no-array-reduce": "allow"
-			}
-		},
-		{
-			"files": ["src/index.ts", "src/sanitize.ts"],
-			"rules": {
-				"eslint/init-declarations": "allow",
-				"eslint/max-params": "allow",
-				"eslint/max-statements": "allow",
-				"promise/avoid-new": "allow"
-			}
-		},
-		{
-			// Declarations only, and it grows by one record type per capture feature
-			"files": ["src/types.ts"],
-			"rules": {
-				"eslint/max-lines": "allow"
-			}
-		}
-	]
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  "plugins": ["import", "jsdoc", "node", "oxc", "promise", "typescript", "unicorn"],
+  "categories": {
+    "correctness": "error",
+    "nursery": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "restriction": "error",
+    "style": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "eslint/id-length": [
+      "error",
+      {
+        "checkGeneric": false,
+        "exceptions": ["_"]
+      }
+    ],
+    "eslint/no-console": "allow",
+    "eslint/no-continue": "allow",
+    "eslint/no-duplicate-imports": [
+      "error",
+      {
+        "allowSeparateTypeImports": true
+      }
+    ],
+    "eslint/no-inline-comments": "allow",
+    "eslint/no-magic-numbers": "allow",
+    "eslint/no-ternary": "allow",
+    "eslint/no-undef": "allow",
+    "eslint/no-undefined": "allow",
+    "eslint/no-useless-return": "allow",
+    // One declaration per statement, as the code is written; the rule defaults to "always".
+    "eslint/one-var": ["error", "never"],
+    "eslint/sort-keys": "allow",
+    // Let oxfmt handle import sorting
+    "eslint/sort-imports": "allow",
+    "import/no-default-export": "allow",
+    "import/no-named-export": "allow",
+    "import/no-nodejs-modules": "allow",
+    "import/unambiguous": "allow",
+    "node/no-process-env": "allow",
+    // Bun-only ES modules are never loaded with require(esm).
+    "node/no-top-level-await": "allow",
+    // These ban ES2017+ syntax that Bun runs natively.
+    "oxc/no-async-await": "allow",
+    "oxc/no-optional-chaining": "allow",
+    "oxc/no-rest-spread-properties": "allow",
+    // Object shapes are declared as type aliases throughout; the rule defaults to "interface".
+    "typescript/consistent-type-definitions": ["error", "type"],
+    // Methods of object literals take their types from the contextual type.
+    "typescript/explicit-function-return-type": "allow",
+    // Private members use ES private fields (#field) instead of accessibility keywords.
+    "typescript/explicit-member-accessibility": "allow",
+    // It reports void type arguments such as Promise.withResolvers<void>().
+    "typescript/no-invalid-void-type": "allow",
+    // node:path is imported by name, as with every other node: module.
+    "unicorn/import-style": "allow",
+    // null is part of the APIs used here, such as JSON.stringify(value, null, "\t") and URL.parse().
+    "unicorn/no-null": "allow",
+    // `() => undefined` and `= undefined` keep eslint/no-empty-function and
+    // eslint/init-declarations satisfied, which this rule's fixes would break.
+    "unicorn/no-useless-undefined": "allow",
+    // Modules import what they use and re-export it from the same import.
+    "unicorn/prefer-export-from": "allow"
+  },
+  "overrides": [
+    {
+      // Test code, including the e2e fixtures and assertions the tests are built from
+      "files": ["src/**/*.test.ts", "tests/**/*.ts"],
+      "rules": {
+        "eslint/max-lines": "allow",
+        "eslint/max-lines-per-function": "allow",
+        "eslint/max-statements": "allow",
+        "eslint/no-await-in-loop": "allow",
+        "promise/prefer-await-to-callbacks": "allow",
+        // Assertions wrap the call under test, as in expect(f(g(x))).rejects.toThrow().
+        "unicorn/max-nested-calls": "allow",
+        // The fake CDP client mirrors chrome-remote-interface, which is an EventEmitter.
+        "unicorn/prefer-event-target": "allow"
+      }
+    },
+    {
+      "files": ["src/cdp.ts", "src/plugins.ts", "src/storage-snapshot.ts", "src/storage.ts"],
+      "rules": {
+        "eslint/class-methods-use-this": "allow",
+        "eslint/init-declarations": "allow",
+        "eslint/max-classes-per-file": "allow",
+        "eslint/max-lines": "allow",
+        "eslint/max-lines-per-function": "allow",
+        "eslint/max-params": "allow",
+        "eslint/max-statements": "allow",
+        "eslint/new-cap": "allow",
+        "eslint/no-await-in-loop": "allow",
+        "eslint/no-use-before-define": "allow",
+        "eslint/no-void": "allow",
+        "eslint/prefer-destructuring": "allow",
+        "promise/avoid-new": "allow",
+        "promise/no-callback-in-promise": "allow",
+        "promise/param-names": "allow",
+        "promise/prefer-await-to-callbacks": "allow",
+        "promise/prefer-await-to-then": "allow",
+        "unicorn/no-array-reduce": "allow"
+      }
+    },
+    {
+      "files": ["src/index.ts", "src/sanitize.ts"],
+      "rules": {
+        "eslint/init-declarations": "allow",
+        "eslint/max-params": "allow",
+        "eslint/max-statements": "allow",
+        "promise/avoid-new": "allow"
+      }
+    },
+    {
+      // Declarations only, and it grows by one record type per capture feature
+      "files": ["src/types.ts"],
+      "rules": {
+        "eslint/max-lines": "allow"
+      }
+    }
+  ]
 }
