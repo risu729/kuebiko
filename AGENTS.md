@@ -189,6 +189,12 @@ formatting-only PRs.
 
 ## Validation
 
+The optional `Audit mise tools` job runs on PRs that change mise TOML
+files, `mise.lock` or the audit workflow, on every push to `main`, daily
+and on manual dispatch. It checks supported project tools against
+OSV. Review warnings and code scanning alerts when adding or updating
+tools. Findings do not block merging. An incomplete audit fails the job.
+
 For most code changes, run:
 
 ```sh
