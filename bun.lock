@@ -16,7 +16,7 @@
         "@types/chrome-remote-interface": "0.34.1",
         "@types/mime-types": "3.0.1",
         "@types/node": "26.6.12",
-        "devtools-protocol": "0.0.1778351",
+        "devtools-protocol": "0.0.1778591",
         "typescript": "7.1.2",
       },
     },
@@ -138,7 +138,7 @@
 
     "debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
 
-    "devtools-protocol": ["devtools-protocol@0.0.1778351", "", {}, "sha512-5OnXmMeyq6xDymZ0pUUU1oQ8hBFb9Rle3LhPWBuXj7POCmMr+3WSoUikA/1uC7IR7JslyEI7+T9BodrPe5yy4g=="],
+    "devtools-protocol": ["devtools-protocol@0.0.1778591", "", {}, "sha512-IQYSeGC0xn+izmVtyvpNzgvsPZsT2TqFZtBTuGhhG6EDe+HBHDiMhQfHLWoRQMMz1kq2upmB5q3WIkPmL5fB+Q=="],
 
     "duplexer2": ["duplexer2@0.1.4", "", { "dependencies": { "readable-stream": "^2.0.2" } }, "sha512-asLFVfWWtJ90ZyOUHMqk7/S2w2guQKxUI2itj3d92ADHhxUSbCMGi1f1cBcJ7xM1To+pE/Khbwo1yuNbMEPKeA=="],
 
