@@ -949,7 +949,9 @@ Published releases are immutable, so semantic-release only creates a draft. The
 `Sign and publish` job then attests the archives, signs the packslip, verifies
 both, and publishes the draft. If that job fails, the draft stays unpublished:
 rerun the failed jobs of the same run. A new run does not pick the draft up,
-because its tag already exists.
+because its tag already exists. If a rerun cannot fix the problem, or a newer
+version is already out, delete the draft and release the fix as the next
+version.
 
 Keep signing in `.github/workflows/release.yml`. Installers remember which
 workflow file signed a project and refuse a release signed by another one.

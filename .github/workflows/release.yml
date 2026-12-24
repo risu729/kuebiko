@@ -125,13 +125,38 @@ jobs:
           gh release edit "${RELEASE_TAG}" --draft=false
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Verify the published release
-        run: |-
-          gh release download "${RELEASE_TAG}" --dir dist/published
-          mise run --no-deps verify-release dist/published \
-            --version "${RELEASE_TAG#v}" --commit "${RELEASE_COMMIT}"
+  # A separate job, because a published release cannot be published again: this
+  # check can be rerun alone.
+  verify-published:
+    name: Verify published release
+    needs:
+      - release
+      - publish
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      MISE_ENABLE_TOOLS: packslip
+      RELEASE_TAG: ${{ needs.release.outputs.tag }}
+      RELEASE_COMMIT: ${{ needs.release.outputs.commit }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install mise
+        uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.15
+      - name: Download the published release
+        run: gh release download "${RELEASE_TAG}" --dir dist/release
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Verify the packslip
+        run: |-
+          mise run --no-deps verify-release \
+            --version "${RELEASE_TAG#v}" --commit "${RELEASE_COMMIT}"
   verify-install:
     name: Verify install (${{ matrix.name }})
     needs:
@@ -139,7 +164,8 @@ jobs:
       - publish
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
-    permissions: {}
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
