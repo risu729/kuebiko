@@ -1,6 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
-min_version = "2026.12.11"
+min_version = "2026.12.16"
 
 [tools]
 bun = "1.5.0"
@@ -34,6 +34,11 @@ lockfile_platforms = [
   "macos-arm64",
   "windows-x64",
 ]
+
+[task_config]
+# Hide the tools that only a global config declares, so a task that calls a tool
+# missing from [tools] fails here too, not only for someone without it.
+project_tools_only = true
 
 [deps.bun]
 auto = true
