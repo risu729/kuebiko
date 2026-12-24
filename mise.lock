@@ -378,6 +378,41 @@ checksum_source = "mise-versions"
 url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.99.0/oxlint-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917447679"
 
+[[tools.packslip]]
+version = "1.12.2"
+backend = "packslip:packslip.dev"
+specifiers = ["1.12.2"]
+
+[tools.packslip."platforms.linux-arm64"]
+checksum = "sha256:ab9210dacb041310270191dbd054157b7a1c5bf17c81728590f8812898a6982d"
+url = "https://packslip.dev/v1.12.2/packslip-v1.12.2-linux-arm64.tar.xz"
+signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
+
+[tools.packslip."platforms.linux-arm64-musl"]
+checksum = "sha256:ab9210dacb041310270191dbd054157b7a1c5bf17c81728590f8812898a6982d"
+url = "https://packslip.dev/v1.12.2/packslip-v1.12.2-linux-arm64.tar.xz"
+signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
+
+[tools.packslip."platforms.linux-x64"]
+checksum = "sha256:2d58b473985b55e119ffe945deb401aeb2ac12f986a268eb2fcbb21a175f38d7"
+url = "https://packslip.dev/v1.12.2/packslip-v1.12.2-linux-x64.tar.xz"
+signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
+
+[tools.packslip."platforms.linux-x64-musl"]
+checksum = "sha256:2d58b473985b55e119ffe945deb401aeb2ac12f986a268eb2fcbb21a175f38d7"
+url = "https://packslip.dev/v1.12.2/packslip-v1.12.2-linux-x64.tar.xz"
+signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
+
+[tools.packslip."platforms.macos-arm64"]
+checksum = "sha256:1cc0c3deded8724d043e1ba95876fdcf02ad20dc6bf742b19a466de6654e812c"
+url = "https://packslip.dev/v1.12.2/packslip-v1.12.2-darwin-arm64.tar.xz"
+signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
+
+[tools.packslip."platforms.windows-x64"]
+checksum = "sha256:79a4241a4cfef534d0db4255d1eac804b385b985ab7495325ee0e4b927a7116e"
+url = "https://packslip.dev/v1.12.2/packslip-v1.12.2-windows-x64.zip"
+signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
+
 [[tools.pkl]]
 version = "0.33.2"
 backend = "aqua:apple/pkl"

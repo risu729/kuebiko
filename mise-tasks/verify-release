@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+#MISE description="Verify the signed packslip against the release archives."
+#USAGE flag "--version <version>" help="Expected release version."
+#USAGE flag "--commit <commit>" help="Expected source commit."
+#USAGE flag "--public-key <file>" help="Accept an unlogged bundle signed with this key instead of the release workflow. For tests."
+#USAGE arg "[directory]" default="dist/release" help="Directory that holds the archives and packslip.sigstore.json."
+
+set -euo pipefail
+
+release_version="${usage_version:?--version is required}"
+release_commit="${usage_commit:?--commit is required}"
+release_directory="${usage_directory:-dist/release}"
+bundle="${release_directory}/packslip.sigstore.json"
+repository="https://github.com/risu729/kuebiko"
+
+if [[ -n ${usage_public_key:-} ]]; then
+	signer=(--pubkey "${usage_public_key}" --allow-unlogged)
+else
+	signer=(
+		--identity "${repository}/.github/workflows/release.yml@refs/heads/main"
+		--issuer https://token.actions.githubusercontent.com
+	)
+fi
+
+# Check the signature first, then the digest and size of every archive.
+artifacts=()
+for platform in linux-x64.tar.gz macos-arm64.tar.gz windows-x64.zip; do
+	artifacts+=(--artifact "${release_directory}/kuebiko-v${release_version}-${platform}")
+done
+packslip verify "${bundle}" "${signer[@]}" "${artifacts[@]}"
+
+# packslip reports what was signed. Only this repository knows what should have been.
+expected="$(
+	jq --null-input --sort-keys \
+		--arg version "${release_version}" \
+		--arg commit "${release_commit}" \
+		--arg repository "${repository}" '
+		"v\($version)" as $tag
+		| {
+			project: "github.com/risu729/kuebiko",
+			version: $version,
+			source: {repo: $repository, tag: $tag, commit: $commit},
+			artifacts: [
+				{file: "linux-x64.tar.gz", os: "linux", arch: "x86_64", libc: "gnu", bin: ["kuebiko"]},
+				{file: "macos-arm64.tar.gz", os: "darwin", arch: "aarch64", libc: null, bin: ["kuebiko"]},
+				{file: "windows-x64.zip", os: "windows", arch: "x86_64", libc: null, bin: ["kuebiko.exe"]}
+				| "kuebiko-\($tag)-\(.file)" as $name
+				| del(.file) + {name: $name, url: "\($repository)/releases/download/\($tag)/\($name)"}
+			]
+		}'
+)"
+actual="$(
+	packslip show "${bundle}" | jq --sort-keys '
+		.predicate
+		| {
+			project,
+			version,
+			source,
+			artifacts: [.artifacts[] | {name, url, os, arch, libc, bin}] | sort_by(.name)
+		}'
+)"
+if ! diff <(printf '%s\n' "${expected}") <(printf '%s\n' "${actual}"); then
+	printf 'The signed release differs from the expected one (< expected, > signed).\n' >&2
+	exit 1
+fi
