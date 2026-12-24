@@ -137,8 +137,12 @@ it does not promise undetectability.
 Install the latest release with mise:
 
 ```sh
-mise use -g github:risu729/kuebiko
+mise use -g packslip:github.com/risu729/kuebiko
 ```
+
+mise checks the download against the release's signed
+[packslip](https://packslip.dev/). Releases before v1.4.0 have none: install
+those with `github:risu729/kuebiko`, or download an archive from the release.
 
 ## Quick Start
 
@@ -937,7 +941,20 @@ Options:
 
 Successful pushes to `main` are released automatically from conventional commit
 messages after CI passes. GitHub Releases contain archives for Windows x64,
-Linux x64, and macOS arm64.
+Linux x64, and macOS arm64, and since v1.4.0 a signed
+[packslip](https://packslip.dev/) that lists their digests, platforms, and
+minimum system versions.
+
+Published releases are immutable, so semantic-release only creates a draft. The
+`Sign and publish` job then attests the archives, signs the packslip, verifies
+both, and publishes the draft. If that job fails, the draft stays unpublished:
+rerun the failed jobs of the same run. A new run does not pick the draft up,
+because its tag already exists. If a rerun cannot fix the problem, or a newer
+version is already out, delete the draft and release the fix as the next
+version.
+
+Keep signing in `.github/workflows/release.yml`. Installers remember which
+workflow file signed a project and refuse a release signed by another one.
 
 If `--out` is omitted, the logger creates a new timestamped capture folder under
 the platform default capture root:

@@ -28,10 +28,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
-      contents: write  # semantic-release creates tags and GitHub releases
-      # actions/attest obtains a certificate for build provenance
-      id-token: write
-      attestations: write  # actions/attest publishes build provenance
+      contents: write  # semantic-release creates tags and draft releases
+    outputs:
+      # Empty unless semantic-release created a release (.releaserc.json).
+      tag: ${{ steps.release.outputs.tag }}
+      commit: ${{ steps.release.outputs.commit }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -41,21 +42,156 @@ jobs:
       - name: Install mise
         uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.12.15
+          version: 2026.12.16
       - name: Install dependencies
         run: mise deps
       - name: Release
+        id: release
         run: semantic-release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Detect release assets
-        id: release-assets
+  # Published releases are immutable, so the release stays a draft until the
+  # signed packslip is attached. This is a separate job because semantic-release
+  # releases nothing on a second run: after a failure, rerun only this job.
+  publish:
+    name: Sign and publish
+    needs:
+      - release
+    if: ${{ needs.release.outputs.tag != '' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      # Read the draft, upload the packslip and publish the release
+      contents: write
+      # Sign the build provenance and the packslip as this workflow
+      id-token: write
+      attestations: write  # actions/attest publishes build provenance
+    env:
+      MISE_ENABLE_TOOLS: packslip
+      RELEASE_TAG: ${{ needs.release.outputs.tag }}
+      RELEASE_COMMIT: ${{ needs.release.outputs.commit }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install mise
+        uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.16
+          cache: false
+      - name: Download archives from the draft release
         run: |-
-          if compgen -G "dist/release/*" > /dev/null; then
-            echo "created=true" >> "${GITHUB_OUTPUT}"
-          fi
+          gh release download "${RELEASE_TAG}" --pattern 'kuebiko-*' \
+            --dir dist/release
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Attest release asset build provenance
-        if: ${{ steps.release-assets.outputs.created == 'true' }}
         uses: actions/attest@v4.2.2
         with:
           subject-path: dist/release/*
+      # The packslip links the attestations without checking that they exist.
+      - name: Verify build provenance
+        run: |-
+          for archive in dist/release/*; do
+            gh attestation verify "${archive}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --signer-workflow \
+              "${GITHUB_REPOSITORY}/.github/workflows/release.yml" \
+              --source-digest "${RELEASE_COMMIT}"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Describe the archives
+        run: mise run --no-deps describe-release --version "${RELEASE_TAG#v}"
+      - name: Sign the packslip
+        uses: jdx/packslip@v1.12.2
+        with:
+          artifacts: dist/release/*
+          manifest: dist/packslip.toml
+          tag: ${{ needs.release.outputs.tag }}
+          commit: ${{ needs.release.outputs.commit }}
+          attest: link
+          out: dist/release
+          upload: 'false'
+      - name: Verify the packslip
+        run: |-
+          mise run --no-deps verify-release \
+            --version "${RELEASE_TAG#v}" --commit "${RELEASE_COMMIT}"
+      - name: Publish the release
+        run: |-
+          gh release upload "${RELEASE_TAG}" \
+            dist/release/packslip.sigstore.json --clobber
+          gh release edit "${RELEASE_TAG}" --draft=false
+        env:
+          GH_TOKEN: ${{ github.token }}
+  # A separate job, because a published release cannot be published again: this
+  # check can be rerun alone.
+  verify-published:
+    name: Verify published release
+    needs:
+      - release
+      - publish
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      MISE_ENABLE_TOOLS: packslip
+      RELEASE_TAG: ${{ needs.release.outputs.tag }}
+      RELEASE_COMMIT: ${{ needs.release.outputs.commit }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install mise
+        uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.16
+      - name: Download the published release
+        run: gh release download "${RELEASE_TAG}" --dir dist/release
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify the packslip
+        run: |-
+          mise run --no-deps verify-release \
+            --version "${RELEASE_TAG#v}" --commit "${RELEASE_COMMIT}"
+  verify-install:
+    name: Verify install (${{ matrix.name }})
+    needs:
+      - release
+      - publish
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x64
+            runner: ubuntu-24.04
+          - name: macOS arm64
+            runner: macos-26
+          - name: Windows x64
+            runner: windows-2025
+    steps:
+      - name: Install mise
+        uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.16
+          install: false
+      - name: Install Kuebiko from its packslip
+        run: |-
+          printf '[tools]\n"packslip:github.com/risu729/kuebiko" = "%s"\n' \
+            "${RELEASE_TAG#v}" > mise.toml
+          mise trust
+          mise lock --platform linux-x64,macos-arm64,windows-x64
+          mise install --locked
+          mise exec -- kuebiko --help
+          version=$(mise exec -- kuebiko --version)
+          test "${version}" = "${RELEASE_TAG#v}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.release.outputs.tag }}

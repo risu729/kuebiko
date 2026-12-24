@@ -5,13 +5,15 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "mise run package-release --version ${nextRelease.version}"
+        "prepareCmd": "mise run package-release --version ${nextRelease.version}",
+        "successCmd": "printf 'tag=%s\\ncommit=%s\\n' '${nextRelease.gitTag}' '${nextRelease.gitHead}' >> \"$GITHUB_OUTPUT\""
       }
     ],
     [
       "@semantic-release/github",
       {
         "assets": ["dist/release/*.tar.gz", "dist/release/*.zip"],
+        "draftRelease": true,
         "successComment": false,
         "failCommentCondition": false
       }

@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#MISE description="Write the packslip manifest for the release archives."
+#USAGE flag "--version <version>" help="Release version in the archive names."
+#USAGE flag "--output <file>" default="dist/packslip.toml" help="Manifest to write."
+#USAGE arg "[directory]" default="dist/release" help="Directory that holds the archives."
+
+set -euo pipefail
+
+release_version="${usage_version:?--version is required}"
+release_directory="${usage_directory:-dist/release}"
+
+# The minimum versions come from the Bun 1.5.0 runtime inside the binaries:
+# - glibc: the newest GLIBC_* symbol version the Linux binary needs, as printed by
+#   `readelf -V dist/kuebiko-linux-x64`.
+# - macOS: the LC_BUILD_VERSION minimum of dist/kuebiko-macos-arm64.
+# - Windows: Windows 10 version 1809, from Bun's installation requirements.
+# packslip infers the platforms from the file names. verify-release checks them.
+cat >"${usage_output:-dist/packslip.toml}" <<EOF
+bin = ["kuebiko"]
+
+[[artifact]]
+path = "${release_directory}/kuebiko-v${release_version}-linux-x64.tar.gz"
+requires = { glibc_min = "2.17" }
+
+[[artifact]]
+path = "${release_directory}/kuebiko-v${release_version}-macos-arm64.tar.gz"
+requires = { os_min = "13.0" }
+
+[[artifact]]
+path = "${release_directory}/kuebiko-v${release_version}-windows-x64.zip"
+requires = { os_min = "10.0.17763" }
+EOF
