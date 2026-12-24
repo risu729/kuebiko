@@ -59,7 +59,7 @@ usage = '''
 flag "--lint" help="Run hk check instead of fix"
 '''
 # In GitHub Actions, also report findings as annotations and in the job summary.
-# There it also runs hk's `ci` profile (GitHub API checks, hk-config ADR 0004).
+# There it also runs hk's `ci` profile (GitHub API checks, repo-checks ADR 0004).
 run = """
 hk \
   {% if usage.lint %}check{% else %}fix{% endif %} \
