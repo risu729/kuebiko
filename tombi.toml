@@ -1,3 +1,0 @@
-#:schema tombi://www.schemastore.org/tombi.json
-
-extends = ["https://raw.githubusercontent.com/risu729/repo-checks/v11.2.0/tombi.toml"]
