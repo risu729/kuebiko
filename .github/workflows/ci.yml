@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@v5.6.2
+        uses: jdx/mise-action@v5.7.0
         with:
           version: 2026.12.16
       - name: Run lint
@@ -47,7 +47,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@v5.6.2
+        uses: jdx/mise-action@v5.7.0
         with:
           version: 2026.12.16
       - name: Test
@@ -64,7 +64,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@v5.6.2
+        uses: jdx/mise-action@v5.7.0
         with:
           version: 2026.12.16
       - name: Setup Chrome
@@ -106,7 +106,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise
-        uses: jdx/mise-action@v5.6.2
+        uses: jdx/mise-action@v5.7.0
         with:
           version: 2026.12.16
       - name: Compile binary
