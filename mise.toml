@@ -19,7 +19,7 @@ rumdl = "0.4.4"
 "aqua:owenlamont/ryl" = "0.31.0"
 pkl = { version = "0.33.2", os = ["linux", "macos/arm64", "windows"] }
 betterleaks = "v2.0.3"
-packslip = "1.12.2"
+packslip = "1.13.0"
 
 [settings]
 experimental = true
