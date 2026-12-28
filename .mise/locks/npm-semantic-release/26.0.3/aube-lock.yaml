@@ -158,8 +158,8 @@ packages:
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
 
-  agent-base@9.0.0:
-    resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
+  agent-base@9.0.1:
+    resolution: {integrity: sha512-X+DyIGm74CngI4yfZLr3L5Ck5SoH2ItAXirT5iqP92UckAY4pCeTwRDTX+RclaCtO7WkTMP+OcHIHQ4qcDxPeA==}
     engines: {node: '>= 20'}
 
   aggregate-error@5.1.0:
@@ -269,12 +269,12 @@ packages:
     resolution: {integrity: sha512-GW4qUsfFo59d0HbUibDlWv5wPz+vAAcaTWbKIuKCf0JkC7wWkSyf8f13IpXn5JkeMlB2P8iTSSIjwXljorg2vA==}
     engines: {node: '>=22'}
 
-  conventional-changelog-angular@9.4.2:
-    resolution: {integrity: sha512-GqQSO787JLLgI8MMoJUbtTbFfdMUR7P6PUBg+p4fpcFmfWm/cMxcL4ELl6d2gRRu0dCRKri3WbVekEop27KaXQ==}
+  conventional-changelog-angular@9.4.3:
+    resolution: {integrity: sha512-yaKEMA+mPsJRqR4qGz6gO8ZrmZkImmxe84S005XhDuQT1Y8laa6eFM8rpV0KnFSXRwleXVHGFVLeW6EL3MT8FA==}
     engines: {node: '>=22'}
 
-  conventional-changelog-conventionalcommits@10.4.2:
-    resolution: {integrity: sha512-kc3D84Ljlocr3NR2vvz0CNoaZAjHZq2T6dN61gsXB81jowO9nc1ucQr3xmVPnwfyfABWi3gf3eUbN0ZoF8/iHw==}
+  conventional-changelog-conventionalcommits@10.4.3:
+    resolution: {integrity: sha512-QdZaVUsgAa2TGNmpiUi+oIcqW/jL4q2N4hoG9z6qoTk7LRY7/+PLBeDEqkdVtXTan1LRF7utdp3tOONOkmb+6w==}
     engines: {node: '>=22'}
 
   conventional-changelog-writer@9.3.0:
@@ -435,8 +435,8 @@ packages:
     resolution: {integrity: sha512-kVCxPF3vQM/N0B1PmoqVUqgHP+EeVjmZSQn+1oCRPxd2P21P2F19lIgbR3HBosbB1PUhOAoctJnfEn2GbN2eZA==}
     engines: {node: '>=18'}
 
-  git-log-parser@1.2.1:
-    resolution: {integrity: sha512-PI+sPDvHXNPl5WNOErAK05s3j0lgwUzMN6o8cyQrDaKfT3qd7TmNJKeXX+SknI5I0QhG5fVPAEwSY4tRGDtYoQ==}
+  git-log-parser@1.2.2:
+    resolution: {integrity: sha512-yPMOXuhp3r3znnSvoKSggnGKOC1NVmGUN59HqUo2ThLi4C/XZ58PMzwrNQM7Tp6Ud8SG37yBs+DFYdEUcMAbkQ==}
 
   graceful-fs@4.2.10:
     resolution: {integrity: sha512-9ByhssR2fPVsNZj478qUUbKfmL0+t5BDVyjShtyZZLiK7ZDAArFFfopyOTj0M05wE2tJPisA4iTnnXl2YoPvOA==}
@@ -467,12 +467,12 @@ packages:
     resolution: {integrity: sha512-Hc+ghLoSt6QaYZUv0WBiIvmMDZuZZ7oaDvdH8MbfOO4lOsxdXLEvuC6ePoGs9H1X9oCLyq6+NVN0MKqD+ydxyg==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  http-proxy-agent@9.1.0:
-    resolution: {integrity: sha512-2NxoveTT58mjYT4n3RPTEfCZGLMbidoO8XEieXfpSYxu+PQJ1qpx4ypwH6N+uF9twBPIvRRgvkvW5HUTYWENig==}
+  http-proxy-agent@9.1.1:
+    resolution: {integrity: sha512-8P1y4FT7Tu4IN+4xFiFS1tHsT5sT+jRL/RxFvNLc/Jj3fhLH195UOav5CwdzC9VGgOvjxa88yPbzrkmE+sQaAQ==}
     engines: {node: '>= 20'}
 
-  https-proxy-agent@9.1.0:
-    resolution: {integrity: sha512-ag87y7cJJ9/3+GxFr8Oy4O5faDsGRGnBGsJj/YjOSsSx/5eadKLYTMPlzuR6obgoCDDm0abAAZitXXQkMOPSpA==}
+  https-proxy-agent@9.1.1:
+    resolution: {integrity: sha512-igOoinoVsf0R90H1SLF8wGERwPU316wY84YtLle2F1qJWt+syUowbhM2mEfuum0mrkKjhmv8Z0Nr9QWtXAyh+Q==}
     engines: {node: '>= 20'}
 
   human-signals@5.0.0:
@@ -587,8 +587,8 @@ packages:
   lodash.uniqby@4.7.0:
     resolution: {integrity: sha512-e/zcLx6CSbmaEgFHCA7BnoQKyCtKMxnuWrJygbwPs/AIn+IMKl66L8/s+wBUn5LRw2pZx3bUHibiV1b6aTWIww==}
 
-  lru-cache@11.6.3:
-    resolution: {integrity: sha512-bRx0MIfLd1NVOLmgnbTRw81pAj6UkXquFg2M3n6e2f8Bsw2C3Woh0gNMIgYdeZ8pbiPCEGAMBC1iy1FOjVLosg==}
+  lru-cache@11.6.8:
+    resolution: {integrity: sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==}
     engines: {node: 20 || >=22}
 
   make-asynchronous@1.1.0:
@@ -769,8 +769,8 @@ packages:
   proto-list@1.2.4:
     resolution: {integrity: sha512-vtK/94akxsTMhe0/cbfpR+syPuszcuwhqVjJq26CuNDgFGj682oRBXOP5MJpv2r7JtE8MsiepGIqvvOTBwn2vA==}
 
-  proxy-agent-negotiate@1.1.0:
-    resolution: {integrity: sha512-N8IBcM3UgCVzz2L2Lqv8DVntDnnC8/hiV4nEDUPkqq72TPUgYWjQc+bdZlBPZK9LzPAvOY//gAt0S0DApoOXWQ==}
+  proxy-agent-negotiate@1.1.1:
+    resolution: {integrity: sha512-fkaDmvPmDRIOfY4K0yL8fa/o+Cs1OtPN6TL9W/vRB69Ez5X4Mi3oqAMAv0ZgMRx/dEU3Jj2du5B40lodq14IKA==}
     engines: {node: '>= 20'}
     peerDependencies:
       kerberos: ^2.0.0
@@ -857,8 +857,8 @@ packages:
   spdx-license-ids@3.0.24:
     resolution: {integrity: sha512-cLS9TtWkIQFyLkJ3/5aFQAOHOSKTlOs/7WDut/XPSdjom1fJhUdkepeJAKXa9Y05+FabHd0sti+Et559vDtkpQ==}
 
-  split2@1.0.0:
-    resolution: {integrity: sha512-NKywug4u4pX/AZBB1FCPzZ6/7O+Xhz1qMVbzTvvKvikjO99oPN87SkK08mEY9P63/5lWjK+wgOOgApnTg5r6qg==}
+  split2@2.2.0:
+    resolution: {integrity: sha512-RAb22TG39LhI31MbreBgIuKiIKhVsawfTgEGqKHTK87aG+ul/PB8Sqoi3I7kVdRWiCfrKxK3uo4/YUkpNvhPbw==}
 
   stream-combiner2@1.1.1:
     resolution: {integrity: sha512-3PnJbYgS56AeWgtKF5jtJRT6uFJe56Z0Hc5Ngg/6sI6rIt8iiMBTa9cvdyFfpMQjaVHr8dusbNeFGIIonxOvKw==}
@@ -1184,8 +1184,8 @@ snapshots:
   '@semantic-release/commit-analyzer@14.0.0(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@semantic-release/core': 1.0.0(supports-color@7.2.0)
-      conventional-changelog-angular: 9.4.2
-      conventional-changelog-conventionalcommits: 10.4.2
+      conventional-changelog-angular: 9.4.3
+      conventional-changelog-conventionalcommits: 10.4.3
       conventional-commits-filter: 6.0.1
       conventional-commits-parser: 7.1.6
       debug: 4.4.3(supports-color@7.2.0)
@@ -1206,7 +1206,7 @@ snapshots:
       execa: 10.2.1
       figures: 6.1.0
       get-stream: 6.0.1
-      git-log-parser: 1.2.1
+      git-log-parser: 1.2.2
       hook-std: 4.0.0
       hosted-git-info: 10.1.1
       import-from-esm: 2.0.0(supports-color@7.2.0)
@@ -1234,8 +1234,8 @@ snapshots:
       aggregate-error: 5.1.0
       debug: 4.4.3(supports-color@7.2.0)
       dir-glob: 3.0.1
-      http-proxy-agent: 9.1.0(supports-color@7.2.0)
-      https-proxy-agent: 9.1.0(supports-color@7.2.0)
+      http-proxy-agent: 9.1.1(supports-color@7.2.0)
+      https-proxy-agent: 9.1.1(supports-color@7.2.0)
       issue-parser: 7.0.2
       lodash-es: 4.18.1
       mime: 4.1.2
@@ -1269,8 +1269,8 @@ snapshots:
   '@semantic-release/release-notes-generator@15.0.1(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@semantic-release/core': 1.0.0(supports-color@7.2.0)
-      conventional-changelog-angular: 9.4.2
-      conventional-changelog-conventionalcommits: 10.4.2
+      conventional-changelog-angular: 9.4.3
+      conventional-changelog-conventionalcommits: 10.4.3
       conventional-changelog-writer: 9.3.0
       conventional-commits-filter: 6.0.1
       conventional-commits-parser: 7.1.6
@@ -1289,7 +1289,7 @@ snapshots:
 
   '@types/normalize-package-data@2.4.4': {}
 
-  agent-base@9.0.0: {}
+  agent-base@9.0.1: {}
 
   aggregate-error@5.1.0:
     dependencies:
@@ -1395,11 +1395,11 @@ snapshots:
 
   content-type@3.1.1: {}
 
-  conventional-changelog-angular@9.4.2:
+  conventional-changelog-angular@9.4.3:
     dependencies:
       '@conventional-changelog/template': 1.4.2
 
-  conventional-changelog-conventionalcommits@10.4.2:
+  conventional-changelog-conventionalcommits@10.4.3:
     dependencies:
       '@conventional-changelog/template': 1.4.2
 
@@ -1553,11 +1553,11 @@ snapshots:
       '@sec-ant/readable-stream': 0.4.1
       is-stream: 4.0.1
 
-  git-log-parser@1.2.1:
+  git-log-parser@1.2.2:
     dependencies:
       argv-formatter: 1.0.0
       spawn-error-forwarder: 1.0.0
-      split2: 1.0.0
+      split2: 2.2.0
       stream-combiner2: 1.1.1
       through2: 2.0.5
       traverse: 0.6.8
@@ -1576,26 +1576,26 @@ snapshots:
 
   hosted-git-info@10.1.1:
     dependencies:
-      lru-cache: 11.6.3
+      lru-cache: 11.6.8
 
   hosted-git-info@9.0.3:
     dependencies:
-      lru-cache: 11.6.3
+      lru-cache: 11.6.8
 
-  http-proxy-agent@9.1.0(supports-color@7.2.0):
+  http-proxy-agent@9.1.1(supports-color@7.2.0):
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 9.0.1
       debug: 4.4.3(supports-color@7.2.0)
-      proxy-agent-negotiate: 1.1.0
+      proxy-agent-negotiate: 1.1.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  https-proxy-agent@9.1.0(supports-color@7.2.0):
+  https-proxy-agent@9.1.1(supports-color@7.2.0):
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 9.0.1
       debug: 4.4.3(supports-color@7.2.0)
-      proxy-agent-negotiate: 1.1.0
+      proxy-agent-negotiate: 1.1.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -1689,7 +1689,7 @@ snapshots:
 
   lodash.uniqby@4.7.0: {}
 
-  lru-cache@11.6.3: {}
+  lru-cache@11.6.8: {}
 
   make-asynchronous@1.1.0:
     dependencies:
@@ -1910,7 +1910,7 @@ snapshots:
 
   proto-list@1.2.4: {}
 
-  proxy-agent-negotiate@1.1.0: {}
+  proxy-agent-negotiate@1.1.1: {}
 
   rc@1.2.8:
     dependencies:
@@ -2010,7 +2010,7 @@ snapshots:
 
   spdx-license-ids@3.0.24: {}
 
-  split2@1.0.0:
+  split2@2.2.0:
     dependencies:
       through2: 2.0.5
 
