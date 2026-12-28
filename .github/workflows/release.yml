@@ -105,7 +105,7 @@ jobs:
       - name: Describe the archives
         run: mise run --no-deps describe-release --version "${RELEASE_TAG#v}"
       - name: Sign the packslip
-        uses: jdx/packslip@v1.12.2
+        uses: jdx/packslip@v1.13.0
         with:
           artifacts: dist/release/*
           manifest: dist/packslip.toml
